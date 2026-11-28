@@ -1,0 +1,80 @@
+{
+  "campaign": "SPOR_N16_25000STAR_GAIA_RVS_850NM_LASER_AND_COMB",
+  "locked_utc": "2026-11-28T17:55:31.817098+00:00",
+  "target_stars": 25000,
+  "strictly_milky_way": true,
+  "lmc_exclusion": {
+    "ra": 80.894,
+    "dec": -69.756,
+    "radius_deg": 9.0
+  },
+  "smc_exclusion": {
+    "ra": 13.158,
+    "dec": -72.8,
+    "radius_deg": 5.0
+  },
+  "wavelength_grid_nm": [
+    846.0,
+    870.0,
+    0.01
+  ],
+  "inner_window_nm": [
+    847.0,
+    869.0
+  ],
+  "search_window_nm": [
+    847.5,
+    868.5
+  ],
+  "caii_vacuum_nm": [
+    850.036,
+    854.444,
+    866.452
+  ],
+  "caii_core_mask_halfwidth_nm": 0.45,
+  "paschen_vacuum_nm": [
+    846.958,
+    850.483,
+    854.773,
+    860.075,
+    866.74
+  ],
+  "paschen_mask_halfwidth_nm": 0.35,
+  "dib_vacuum_range_nm": [
+    861.5,
+    863.2
+  ],
+  "hygiene": {
+    "min_combined_transits": 6,
+    "min_valid_inner_px": 2100,
+    "min_med_snr": 15.0,
+    "min_parallax_mas": 0.05,
+    "exclude_qso_galaxy": true
+  },
+  "manifold": {
+    "svd_modes": 16,
+    "knn_twins": 25,
+    "highpass_box_px": 81,
+    "lsf_sigma_px": 3.15,
+    "max_fe_ratio_gate": 2.5
+  },
+  "channels": {
+    "G1_z_min": 8.5,
+    "G1_twin_spread_min": 5.0,
+    "G1_excess_min": 0.04,
+    "G1_core_to_wing_min": 1.8,
+    "G2_comb_z_min": 7.5,
+    "G2_min_teeth_ge_2p5": 4,
+    "G2_second_tooth_min": 3.0,
+    "G2_single_clip_z": 6.0,
+    "G2_dfreq_ghz": [
+      350.0,
+      1200.0,
+      4.0
+    ],
+    "G3_z_max": -9.5,
+    "G3_twin_spread_max": -6.0,
+    "G3_depth_min": 0.08
+  },
+  "benchmark_trials": 1400
+}
