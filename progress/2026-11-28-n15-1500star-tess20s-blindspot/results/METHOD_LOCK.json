@@ -1,0 +1,59 @@
+{
+  "campaign": "SPOR_N15_1500STAR_TESS_20SEC_SUBMINUTE_LASER_AND_PULSE_TRAIN",
+  "locked_utc": "2026-11-28T16:09:13.242258+00:00",
+  "target_stars_quota": 1500,
+  "min_valid_cadences": 60000,
+  "min_crowdsap": 0.7,
+  "max_tmag": 14.5,
+  "teff_range_k": [
+    2300.0,
+    15000.0
+  ],
+  "radius_range_rsun": [
+    0.08,
+    25.0
+  ],
+  "strictly_milky_way_exclude_lmc_smc_and_n7_563_tics": true,
+  "channels": {
+    "F1_SUBMINUTE_LASER": {
+      "widths_20s": [
+        2,
+        3,
+        4
+      ],
+      "z_pdc_min": 12.0,
+      "z_sap_min": 10.0,
+      "min_cad_ge45": 2,
+      "bkg_max": 4.0,
+      "cent_max": 4.5,
+      "flare_tail_max": 0.35
+    },
+    "F2_SUPER_NYQUIST_PULSE_TRAIN": {
+      "freq_cpd_range": [
+        370.0,
+        1700.0
+      ],
+      "n_fft": 131072,
+      "z_harm_min": 14.0,
+      "half_sector_z_min": 6.0,
+      "bkg_harm_max": 5.0,
+      "min_p1": 8.0,
+      "min_harm_pk": 4.0,
+      "min_r_harm": 0.25
+    },
+    "F3_ASYMMETRIC_OCCULTER": {
+      "widths_20s": [
+        12,
+        30,
+        60
+      ],
+      "z_dip_pdc_max": -12.0,
+      "z_dip_sap_max": -10.0,
+      "min_asym": 0.35,
+      "min_depth": 0.002,
+      "min_pts_lt3": 6
+    }
+  },
+  "benchmark_trials": 1400,
+  "external_contacts": 0
+}
