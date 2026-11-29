@@ -1,0 +1,95 @@
+{
+  "campaign": "SPOR_N18_25K_DESI_DR1_FULL_OPTICAL_360_980NM_LASER_AND_COMB",
+  "locked_utc": "2026-11-28T21:32:05.900120+00:00",
+  "survey": "DESI DR1 (iron) main/backup all-sky Milky Way stellar program",
+  "target_stars": 25000,
+  "block_stars": 5000,
+  "num_blocks": 5,
+  "strictly_milky_way": true,
+  "lmc_exclusion": {
+    "ra": 80.894,
+    "dec": -69.756,
+    "radius_deg": 9.0
+  },
+  "smc_exclusion": {
+    "ra": 13.158,
+    "dec": -72.8,
+    "radius_deg": 5.0
+  },
+  "wavelength_grid_vacuum_a": [
+    3650.0,
+    9750.0,
+    0.8
+  ],
+  "n_grid_pixels": 7626,
+  "arms": {
+    "B": [
+      3650.0,
+      5755.0
+    ],
+    "R": [
+      5805.0,
+      7515.0
+    ],
+    "Z": [
+      7710.0,
+      9750.0
+    ]
+  },
+  "http_range_4call_skip_resolution": true,
+  "observer_frame_sky_coincidence_veto": {
+    "min_pixel_clean_stars": 15,
+    "coincidence_pos_frac_min": 0.08,
+    "coincidence_neg_frac_min": 0.15,
+    "coincidence_count_min": 3,
+    "z_obs_pos_thresh": 4.0,
+    "z_obs_neg_thresh": -6.0,
+    "highpass_median_px": 11,
+    "dilation_px": 1,
+    "mask_dilation_px": 3
+  },
+  "hygiene": {
+    "spectype": "STAR",
+    "objtype": "TGT",
+    "zwarn": 0,
+    "coadd_fiberstatus": 0,
+    "min_coadd_numexp": 3,
+    "min_deltachi2": 40.0,
+    "max_abs_z": 0.002,
+    "min_parallax_mas": 0.0,
+    "min_valid_px": 5500,
+    "min_med_snr_b": 2.0,
+    "min_med_snr_r": 8.0,
+    "min_med_snr_z": 8.0,
+    "min_med_snr_all": 8.0
+  },
+  "manifold": {
+    "svd_modes": 16,
+    "knn_twins": 25,
+    "continuum_median_px": 101,
+    "lsf_sigma_px": 0.85,
+    "kernel_all_valid_px": 7,
+    "sigma_floor": 0.005
+  },
+  "channels": {
+    "D1_z_min": 14.0,
+    "D1_twin_spread_min": 6.0,
+    "D1_excess_min": 0.08,
+    "D1_core_to_wing_min": 2.0,
+    "D1_wing_z_frac_max": 0.4,
+    "D2_comb_z_min": 7.5,
+    "D2_min_teeth_ge_3p5": 4,
+    "D2_second_tooth_min": 4.0,
+    "D2_min_arms": 2,
+    "D2_single_clip_z": 6.0,
+    "D2_df_thz": [
+      10.0,
+      50.0,
+      0.25
+    ],
+    "D3_z_max": -11.0,
+    "D3_twin_spread_max": -6.0,
+    "D3_depth_min": 0.1
+  },
+  "benchmark_trials": 1500
+}
