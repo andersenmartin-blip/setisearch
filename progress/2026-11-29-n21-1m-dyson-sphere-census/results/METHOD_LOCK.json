@@ -1,0 +1,84 @@
+{
+  "schema": "SPOR_N21_METHOD_LOCK_V1",
+  "sealed_utc": "2026-11-29T16:43:03.885637+00:00",
+  "campaign": "SPOR_N21_1M_MILKY_WAY_DYSON_SPHERE_AND_RADIO_CENSUS",
+  "analyzer_path": "/home/martin/SETI_Fortsaettelse_2026-11-14/analysis_workspace/work_n21_20261129_1m_dyson_sphere_census/scripts/n21_dyson_sphere_analyzer.py",
+  "analyzer_sha256": "fdcb4921990d5a1d4656c3cefd6c9e073ac7f19959992ec3a3529d401af17a5e",
+  "master_manifest_path": "/home/martin/SETI_Fortsaettelse_2026-11-14/inputs_n21_20261129/n21_master_manifest.json",
+  "master_manifest_sha256": "69054090f806da643ef921fdbb17ab3273b3a758da8c46992353dbb7b7553e5f",
+  "target_unique_stars": 957989,
+  "exoplanet_hosts_target": 523,
+  "hephaistos7_controls_target": 7,
+  "photometric_bands": [
+    "BP",
+    "G",
+    "RP",
+    "J",
+    "H",
+    "K",
+    "W1",
+    "W2",
+    "W3",
+    "W4"
+  ],
+  "hygiene_gates": {
+    "w1snr_min": 10.0,
+    "w2snr_min": 10.0,
+    "w3snr_min": 5.0,
+    "cc_flags_prefix3": "000",
+    "ext_flg": 0,
+    "ph_qual_prefix3_allowed": [
+      "A",
+      "B"
+    ],
+    "w3rchi2_max_exclusive": 3.0,
+    "nb_max": 2,
+    "na_exact": 0,
+    "w1sat_w2sat_w3sat_max_exclusive": 0.05,
+    "parallax_over_error_min": 5.0,
+    "ruwe_max_exclusive": 1.4
+  },
+  "primary_ms_clean_gate": {
+    "main_sequence_bp_rp_ge_0p8": "M_G > 2.5 * bp_rp_0 + 1.0",
+    "main_sequence_bp_rp_lt_0p8": "M_G > 1.0",
+    "abs_b_min_deg": 5.0,
+    "ag_gspphot_max": 1.0
+  },
+  "stage2_primary_dyson_trigger_gate": {
+    "e_w1_w3_min": 1.0,
+    "z_w1_w3_min": 8.0,
+    "delta_chi2_min": 25.0,
+    "t_ds_k_range": [
+      100.0,
+      700.0
+    ],
+    "gamma_min": 0.02
+  },
+  "benchmark_design": {
+    "rng_seed": 2026112921,
+    "total_trials": 3000,
+    "positive_trials": 2250,
+    "negative_trials": 750,
+    "tds_grid_k": [
+      150.0,
+      300.0,
+      500.0
+    ],
+    "gamma_grid": [
+      0.01,
+      0.05,
+      0.15,
+      0.3
+    ]
+  },
+  "dry_run_verification": {
+    "target_stars": 10000,
+    "matched_stars": 9962,
+    "match_rate_pct": 99.62,
+    "primary_ms_clean_stars": 2565,
+    "stage2_triggers": 1,
+    "hephaistos7_strict_stage2_recovered": 5,
+    "hephaistos7_sed_delta_chi2_ge_20_recovered": 7
+  },
+  "zero_forced_negatives_policy": true
+}
