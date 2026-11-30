@@ -1,0 +1,66 @@
+{
+  "campaign": "SPOR_N25_SBAND_DSN_RAS_ETZ_INFO_RADIO_SETI",
+  "locked_utc": "2026-11-30T12:38:07.420995+00:00",
+  "prospective_blind_lock": true,
+  "targets_count": 30,
+  "scans_per_star": 6,
+  "slabs_per_scan": [
+    "DSN_2295",
+    "RAS_2695"
+  ],
+  "blocks_total": 3840,
+  "channels": {
+    "G1_GAJJAR_PLASMA_BROADENED": {
+      "widths": [
+        1,
+        4,
+        16,
+        64,
+        128
+      ],
+      "thresh_all3": 10.0,
+      "thresh_2of3": 14.0,
+      "off_veto": 5.0
+    },
+    "G2_PARABOLIC_DECHIRP": {
+      "width": 3,
+      "curvs": [
+        -48,
+        -42,
+        -36,
+        -30,
+        -24,
+        24,
+        30,
+        36,
+        42,
+        48
+      ],
+      "thresh_all3": 10.0,
+      "thresh_2of3": 14.0,
+      "off_veto": 5.5
+    },
+    "G3_FINE_SPECTRAL_COMB_V2": {
+      "on_2nd_thresh": 14.0,
+      "off_max": 10.0,
+      "ratio": 2.0
+    },
+    "G4_TEMPORAL_OOK_PACKET_BURST": {
+      "widths": [
+        1,
+        4,
+        16
+      ],
+      "mod_contrast_min": 2.8,
+      "on_2nd_thresh": 6.8,
+      "on_min3_thresh": 4.5,
+      "off_veto": 6.0
+    }
+  },
+  "benchmark": {
+    "trials_total": 2000,
+    "trials_per_class": 400,
+    "completeness_target": 0.88,
+    "null_fpr_max": 0.0025
+  }
+}
