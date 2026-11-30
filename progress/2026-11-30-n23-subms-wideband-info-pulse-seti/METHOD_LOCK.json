@@ -1,0 +1,105 @@
+{
+  "campaign": "SPOR_N23_SUBMS_WIDEBAND_INFO_PULSE_BEACON_SETI",
+  "locked_utc": "2026-11-30T09:01:15.327634+00:00",
+  "stars_count": 50,
+  "parkes_stars_count": 3,
+  "gbt_stars_count": 47,
+  "remote_scans_count": 300,
+  "exoplanet_hosts_count": 49,
+  "confirmed_exoplanets_total": 83,
+  "min_beam_separation_arcsec": 8924.85,
+  "slice_spec": {
+    "t_samples": 32768,
+    "c0": 512,
+    "c1": 1536,
+    "raw_pixels_per_scan": 33554432
+  },
+  "channels": [
+    "P1_PERIODIC_BEACON_FFT",
+    "P2_DISPERSED_ANTIDISPERSED_PULSE",
+    "P3_SUBBAND_DIGITAL_PACKET",
+    "P4_NONPERIODIC_CODED_PPM_TRAIN"
+  ],
+  "comparator": "CLASSICAL_18S",
+  "thresholds": {
+    "P1_D_SAMPLES": [
+      0.0,
+      16.0,
+      48.0
+    ],
+    "P1_HARMONICS": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "P1_THRESH_3OF3": 6.0,
+    "P1_THRESH_2OF3": 7.0,
+    "P1_OFF_AT_F_VETO": 6.2,
+    "P1_ON_OFF_RATIO": 1.4,
+    "P2_D_COARSE": [
+      -384,
+      -256,
+      -128,
+      0,
+      128,
+      256,
+      384
+    ],
+    "P2_D_FINE": [
+      -56,
+      -48,
+      -40,
+      -32,
+      -24,
+      -16,
+      -8,
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56
+    ],
+    "P2_MIN_ABS_D": 16,
+    "P2_THRESH_2OF3": 6.8,
+    "P2_THRESH_1OF3": 8.4,
+    "P2_OFF_VETO": 6.5,
+    "P2_ON_OFF_RATIO": 1.3,
+    "P3_THRESH_2OF3": 7.2,
+    "P3_THRESH_SINGLE": 8.8,
+    "P3_OFF_VETO": 6.6,
+    "P3_ON_OFF_RATIO": 1.3,
+    "P3_OUTBAND_MAX_RATIO": 0.35,
+    "P4_D_SAMPLES": [
+      -64.0,
+      -32.0,
+      -16.0,
+      16.0,
+      32.0,
+      64.0
+    ],
+    "P4_THRESH_2OF3": 6.5,
+    "P4_THRESH_3OF3": 5.6,
+    "P4_OFF_VETO": 5.2,
+    "P4_MIN_ACTIVE_SLOTS": 5,
+    "P4_HALF_AGREE_MIN": 4,
+    "CLASSICAL_THRESH": 10.0
+  },
+  "dry_run_verified": {
+    "max_rss_kb": 621472,
+    "gj699_triggers": 0,
+    "proxcen_triggers": 0,
+    "calibrated_recall_pct": {
+      "P1": 90.0,
+      "P2": 95.0,
+      "P3": 100.0,
+      "P4": 95.0,
+      "NULL_FPR": 0.0
+    }
+  },
+  "zero_forced_negatives_policy": true
+}
