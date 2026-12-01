@@ -1,0 +1,50 @@
+{
+  "campaign": "SPOR_N27_PARKES_SOUTHERN_SUBMS_EXOPLANET_INFO_PULSE_SETI",
+  "locked_utc": "2026-11-30T21:38:34.730906+00:00",
+  "prospective_blind_lock": true,
+  "telescope": "Parkes",
+  "band": "S-band (10cm)",
+  "targets_count": 25,
+  "scans_per_star": 6,
+  "slice_spec": {
+    "t_samples": 32768,
+    "c0": 512,
+    "c1": 1536,
+    "n_bands": 64,
+    "bw_mhz": 375.0,
+    "dt_us": 349.525
+  },
+  "channels": {
+    "P1_PERIODIC_BEACON_FFT": {
+      "thresh_3of3": 6.0,
+      "thresh_2of3": 7.0,
+      "off_veto": 6.2,
+      "on_off_ratio": 1.4
+    },
+    "P2_DISPERSED_ANTIDISPERSED_PULSE": {
+      "thresh_2of3": 6.8,
+      "thresh_1of3": 8.4,
+      "off_veto": 6.5,
+      "on_off_ratio": 1.3
+    },
+    "P3_SUBBAND_DIGITAL_PACKET": {
+      "thresh_2of3": 7.2,
+      "thresh_single": 8.8,
+      "off_veto": 6.6,
+      "outband_max_ratio": 0.35
+    },
+    "P4_NONPERIODIC_CODED_PPM_TRAIN": {
+      "thresh_3of3": 5.6,
+      "thresh_2of3": 6.5,
+      "off_veto": 5.2,
+      "min_active_slots": 5,
+      "half_agree_min": 4
+    }
+  },
+  "benchmark": {
+    "trials_total": 2000,
+    "trials_per_class": 400,
+    "completeness_target_pct": 88.0,
+    "null_fpr_max_pct": 0.5
+  }
+}
