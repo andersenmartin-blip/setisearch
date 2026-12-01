@@ -1,0 +1,44 @@
+{
+  "campaign": "SPOR_N30_ETZ_COMPLETE_AND_255STAR_ALLSKY_SBAND_INFO_RADIO_SETI",
+  "locked_utc": "2026-12-01T17:21:50.134741+00:00",
+  "prospective_blind_lock": true,
+  "zero_forced_negatives": true,
+  "telescope": "GBT 100m",
+  "band": "S-band (DSN 2295.0 MHz + RAS 2695.0 MHz)",
+  "targets_count": 50,
+  "scans_per_star": 6,
+  "blocks_per_star": 128,
+  "block_chans": 16384,
+  "chunk_size": 1048576,
+  "channels": {
+    "G1_GAJJAR_PLASMA_BROADENED": {
+      "thresh_all3": 10.0,
+      "thresh_2of3": 14.0,
+      "off_veto": 5.0
+    },
+    "G2_PARABOLIC_DECHIRP": {
+      "width": 3,
+      "thresh_all3": 10.0,
+      "thresh_2of3": 14.0,
+      "off_veto": 5.5
+    },
+    "G3_FINE_SPECTRAL_COMB_V2": {
+      "on_2nd": 14.0,
+      "off_max": 10.0,
+      "on_off_ratio": 2.0
+    },
+    "G4_TEMPORAL_OOK_PACKET_BURST": {
+      "on_2nd": 6.8,
+      "on_min3": 4.5,
+      "mod_contrast": 2.8,
+      "off_veto": 6.0
+    }
+  },
+  "benchmark": {
+    "trials_total": 2000,
+    "trials_per_class": 400,
+    "completeness_target_pct": 90.0,
+    "null_fpr_max_pct": 0.25
+  },
+  "lock_amendment_note": "Path fix on WS28_S3/WS28_S2 prior-summary constants only; zero algorithm/threshold/data changes"
+}
