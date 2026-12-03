@@ -1,0 +1,60 @@
+{
+  "campaign": "SPOR_N32_GAIA_DR4_150STAR_SUB1P35PCT_ALLSKY_SUBMS_INFO_PULSE_SETI",
+  "locked_utc": "2026-12-03T08:36:43.001445+00:00",
+  "prospective_blind_lock": true,
+  "zero_forced_negatives": true,
+  "telescopes": [
+    "GBT 100m (.0001.h5, SEFD=10 Jy)",
+    "Parkes 64m / Murriyang (_time.h5, SEFD=40 Jy)"
+  ],
+  "slice_spec": {
+    "t_samples": 32768,
+    "c0": 512,
+    "c1": 1536,
+    "dt_s": 0.000349525333,
+    "bw_mhz": 375.0,
+    "n_bands_downsampled": 64
+  },
+  "targets_count": 50,
+  "scans_per_star": 6,
+  "channels": {
+    "P1_PERIODIC_BEACON_FFT": {
+      "thresh_3of3": 6.0,
+      "thresh_2of3": 7.0,
+      "off_at_f_veto": 6.2,
+      "on_off_ratio": 1.4
+    },
+    "P2_DISPERSED_ANTIDISPERSED_PULSE": {
+      "thresh_2of3": 6.8,
+      "thresh_1of3": 8.4,
+      "off_veto": 6.5,
+      "on_off_ratio": 1.3
+    },
+    "P3_SUBBAND_DIGITAL_PACKET": {
+      "thresh_2of3": 7.2,
+      "thresh_single": 8.8,
+      "off_veto": 6.6,
+      "on_off_ratio": 1.3,
+      "outband_max_ratio": 0.35
+    },
+    "P4_NONPERIODIC_CODED_PPM_TRAIN": {
+      "thresh_3of3": 5.6,
+      "thresh_2of3": 6.5,
+      "off_veto": 5.2,
+      "min_active_slots": 5,
+      "half_agree_min": 4
+    },
+    "CLASSICAL_18S": {
+      "thresh": 10.0
+    }
+  },
+  "benchmark": {
+    "trials_total": 2000,
+    "trials_per_class": 400,
+    "stratified_bands": [
+      "GBT_L",
+      "GBT_S",
+      "PARKES_S"
+    ]
+  }
+}

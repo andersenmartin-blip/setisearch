@@ -1,0 +1,37 @@
+{
+  "campaign": "SPOR_N32_GAIA_DR4_150STAR_SUB1P35PCT_ALLSKY_SUBMS_INFO_PULSE_SETI",
+  "reviewed_utc": "2026-12-03T10:49:00+00:00",
+  "all_passed": true,
+  "figures_reviewed": {
+    "fig_n32_01_dr4_subms_4ch_benchmark.png": {
+      "passed": true,
+      "size_bytes": 379175,
+      "checks": "Clear separation of P1-P4 recall (97.5%, 98.0%, 99.5%, 98.5%), Classical 18s (0.0%), NULL_NOISE FPR (0.00%), and GBT_L/GBT_S/PARKES_S per-band bars; no legend or text overlap."
+    },
+    "fig_n32_02_on_off_diagnostic_4ch.png": {
+      "passed": true,
+      "size_bytes": 814923,
+      "checks": "Symlog axes (linthresh=10) display x=0 OFF-blackout triggers and >10^2 RFI cleanly across P1-P4; all 8 Stage 2 triggers (HIP5938, HIP92200, HIP28267, HIP69357, HIP99701, HIP114189, HIP105090, HIP90656) annotated cleanly with zero box collision."
+    },
+    "fig_n32_03_dr4_tier_and_band_coverage.png": {
+      "passed": true,
+      "size_bytes": 864981,
+      "checks": "All-sky Aitoff map displays 100 baseline + 50 new Gaia DR4 targets clearly; legend positioned cleanly above Panel B/C titles; stacked band bar chart (GBT_L=77, GBT_S=33, PARKES_S=40) and DR4 enrichment counts accurate and unclipped."
+    },
+    "fig_n32_04_150star_sub1p35pct_prevalence.png": {
+      "passed": true,
+      "size_bytes": 523926,
+      "checks": "Left panel shows N23 -> N27 -> N29 -> N32 progression breaking sub-1.35% at 1.302% (N_eff=146.3); right panel bars & Jeffreys/Uniform labels sit completely clear of legend in upper right."
+    },
+    "fig_n32_05_stage3_raw_forensics.png": {
+      "passed": true,
+      "size_bytes": 593317,
+      "checks": "Three-panel raw HDF5 proof for all 3 follow-up triggers: HIP105090 DM=0 2249.4 sigma spark bowtie, HIP114189 11.089 Hz Iridium clock across A1-D1, HIP90656 2.43 GHz Wi-Fi blackout flat bowtie; clean axes and callouts."
+    },
+    "fig_n32_06_pulse_cutouts_and_eiso.png": {
+      "passed": true,
+      "size_bytes": 746479,
+      "checks": "Four 256x64 dynamic spectrum cutouts render crisply; E_iso vs Gaia distance points align identically onto GBT (0.058 Jy ms, SEFD=10 Jy) and Parkes (0.232 Jy ms, SEFD=40 Jy) theoretical curves using exact 1e-29 Jy*ms scaling."
+    }
+  }
+}
