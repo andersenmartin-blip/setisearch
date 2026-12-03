@@ -1,0 +1,59 @@
+{
+  "campaign": "SPOR_N34_GAIA_DR4_405STAR_SUB0P5PCT_ALLSKY_INFO_RADIO_SETI",
+  "locked_utc": "2026-12-03T15:04:44.411518+00:00",
+  "prospective_blind_lock": true,
+  "zero_forced_negatives": true,
+  "telescopes": [
+    "GBT 100m",
+    "Parkes 64m / Murriyang"
+  ],
+  "band_windows": {
+    "GBT_L": [
+      "HI_1420 (1420.4058 MHz)",
+      "OH_1666 (1666.4000 MHz)"
+    ],
+    "GBT_S": [
+      "DSN_2295 (2295.0000 MHz)",
+      "RAS_2695 (2695.0000 MHz)"
+    ],
+    "PARKES_S": [
+      "TWO_HI_2841 (2840.8115 MHz)",
+      "CH_3264 (3263.7940 MHz)"
+    ]
+  },
+  "targets_count": 100,
+  "scans_per_star": 6,
+  "blocks_per_star": 128,
+  "block_chans": 16384,
+  "chunk_size": 1048576,
+  "channels": {
+    "G1_GAJJAR_PLASMA_BROADENED": {
+      "thresh_all3": 10.0,
+      "thresh_2of3": 14.0,
+      "off_veto": 5.0
+    },
+    "G2_PARABOLIC_DECHIRP": {
+      "width": 3,
+      "thresh_all3": 10.0,
+      "thresh_2of3": 14.0,
+      "off_veto": 5.5
+    },
+    "G3_FINE_SPECTRAL_COMB_V2": {
+      "on_2nd": 14.0,
+      "off_max": 10.0,
+      "on_off_ratio": 2.0
+    },
+    "G4_TEMPORAL_OOK_PACKET_BURST": {
+      "on_2nd": 6.8,
+      "on_min3": 4.5,
+      "mod_contrast": 2.8,
+      "off_veto": 6.0
+    }
+  },
+  "benchmark": {
+    "trials_total": 2000,
+    "trials_per_class": 400,
+    "completeness_target_pct": 94.0,
+    "null_fpr_max_pct": 0.25
+  }
+}

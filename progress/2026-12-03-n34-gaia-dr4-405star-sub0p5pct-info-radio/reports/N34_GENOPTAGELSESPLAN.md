@@ -1,0 +1,7 @@
+# Spor N34 Genoptagelsesplan & Videre Forskningsspor
+
+1. **Fuldført milepæl:** Projektet har nu opnået **Sub-`0,50 %` All-Sky lukning** i smalbåndet informationsbærende `2,794 Hz` radio-SETI (**`405` stjerner, `2.430` skanninger, `45.440` rene blokke, Jeffreys $f_{95} = \mathbf{0,49284\,\%}$ eff. / $\mathbf{0,47284\,\%}$ rå**) samtidig med Sub-`1,00 %` lukning i det ortogonale sub-millisekund-regime (**Spor N33: `200` stjerner, Jeffreys $f_{95} = \mathbf{0,97969\,\%}$ eff.**).
+2. **Næste naturlige skridt (Spor N35+):**
+   - **Sydlige *Parkes* Sub-`3 %` / `75`-`100` Stjerners Udvidelse (Sub-ms eller Fine):** De resterende `4.800+` urørte *Gaia DR4* × *Breakthrough Listen* mål i `N31_LIVE_DR4_RANKED_TARGETS.csv` rummer fortsat dybe sydlige *Parkes* og nordlige *GBT*-kandidater; yderligere `50` sydlige *Parkes* sub-ms stjerner kan presse sydhimlens selvstændige sub-ms-grænse fra `3,84 %` ned under `2,00 %` og den samlede `250`-stjerners all-sky sub-ms-grænse ned omkring `~0,78 %`.
+   - **Højfrekvens *GBT C/X*-Bånd (`4–11 GHz`) *Gaia DR4* Informations-SETI:** Anvende samme `4`-kanals ramme på uafprøvede *BL* C- og X-bånds `.0000.h5`/`.0001.h5`-arkiver for `TIER_1–3` *Gaia DR4* exoplanet- og `NSS`-kandidater (hvoraf flere manglede dual-L/S fine data i N34 Stage 0, men kan have C/X-dækning).
+3. **Bevarede grænser:** Alle låste filer i `N1–N34` forbliver kryptografisk urørte; næste spor udelukker samtlige `405` finkanalstjerner (`N11A..N34`) ved ny finkanaludvidelse.
