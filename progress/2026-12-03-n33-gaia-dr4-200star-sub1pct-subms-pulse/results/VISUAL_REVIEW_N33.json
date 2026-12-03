@@ -1,0 +1,37 @@
+{
+  "campaign": "SPOR_N33_GAIA_DR4_200STAR_SUB1PCT_ALLSKY_SUBMS_INFO_PULSE_SETI",
+  "reviewed_utc": "2026-12-03T13:21:24.708808+00:00",
+  "all_passed": true,
+  "figures_reviewed": {
+    "fig_n33_01_dr4_subms_4ch_benchmark.png": {
+      "passed": true,
+      "size_bytes": 375199,
+      "checks": "Stratified 2000-trial recall (P1=97.0%, P2=97.0%, P3=100.0%, P4=94.25%, mean=97.06%) vs Classical 18s (0.0%) and 0.00% NULL_FPR across GBT_L/GBT_S/PARKES_S; zero overlap."
+    },
+    "fig_n33_02_on_off_diagnostic_4ch.png": {
+      "passed": true,
+      "size_bytes": 778551,
+      "checks": "Symlog ON vs OFF axes across P1-P4 cleanly separate all 3 Stage 2 triggers (HIP74981, HIP13389, HIP15330) with non-overlapping labels and legend."
+    },
+    "fig_n33_03_200star_allsky_and_tiers.png": {
+      "passed": true,
+      "size_bytes": 840363,
+      "checks": "All-sky Aitoff projection of all 200 sub-ms stars (150 prior + 50 new N33), band stack (89 GBT_L + 61 GBT_S + 50 PARKES_S), and N33 demographics; clean layout."
+    },
+    "fig_n33_04_200star_sub1pct_prevalence.png": {
+      "passed": true,
+      "size_bytes": 539383,
+      "checks": "Sub-1.00% trajectory breaking 1.00% at 0.980% Jeffreys (200 stars, N_eff=194.8) alongside 305-star fine N31 (0.654%); clean horizontal cohort bars."
+    },
+    "fig_n33_05_stage3_raw_forensics.png": {
+      "passed": true,
+      "size_bytes": 531279,
+      "checks": "Three-panel raw forensics: HIP74981 A3 post-ZDM W=16 bowtie peaking at DM=0 (43.35 sig), -12.8 sig Iridium-band pre-ZDM deficit across A1-D1, and Parkes radar triggers HIP13389/HIP15330."
+    },
+    "fig_n33_06_pulse_cutouts_and_eiso.png": {
+      "passed": true,
+      "size_bytes": 743297,
+      "checks": "Dynamic spectrum cutouts from n33_cutouts.npz and E_iso vs Gaia distance (8.16-791.76 pc) aligned exactly onto GBT (0.058 Jy ms) and Parkes (0.232 Jy ms) sensitivity floors."
+    }
+  }
+}
