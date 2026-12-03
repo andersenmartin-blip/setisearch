@@ -1,0 +1,12 @@
+# Spor N35 Verifikationslog
+
+- **Kampagne:** `SPOR_N35_GAIA_DR4_250STAR_SUB0P8PCT_ALLSKY_SUBMS_INFO_PULSE_SETI`
+- **Auditstatus:** `N35_GAIA_DR4_250STAR_SUB0P8PCT_SUBMS_AUDIT: 12/12 PASSED`
+- **Stage 0 (`stage0_n35_build_dr4_subms_manifest.py`):** Afsluttet i `884,77 s` -> `50` stjerner (`25 PARKES_S`, `16 GBT_S`, `9 GBT_L`), `300` skanninger (`1.032,7831 GiB`), `min_sep = 321,58"`, `min_prior = 309,11"` (`>= 300"`), `0` overlap med de `200` tidligere sub-ms stjerner (`N23+N27+N29+N32+N33`).
+- **Dry-Run (`--dry-run --star-workers 3`):** Bestået i `2.406,62 s` -> `3` stjerner (`HIP91009`, `HIP21482`, `HIP113576`), `mean_signal_recall_pct = 98,125 %`, `NULL_NOISE_FPR = 0,00 % (0/80)`, `Classical_18s = 0,00 %`. Alle `dry_*` og `checkpoints/` slettet før forsegling.
+- **Blindforsegling (`METHOD_LOCK.json` & `IMPLEMENTATION_LOCK.json`):** Forseglet synkront (`locked_utc == sealed_utc = 2026-12-03T21:12:30.912378+00:00`) med SHA-256 og bytestørrelse for de `3` låste filer.
+- **Stage 2 Produktion (`--star-workers 6`):** Afsluttet `2026-12-03T22:30:11.546482+00:00` (`4.648,5 s`) -> `50` stjerner, `300` skanninger, `10.066.329.600` rå pixels, `mean_signal_recall_pct = 97,75 %` (`P1=96,50 %`, `P2=98,00 %`, `P3=99,50 %`, `P4=97,00 %`), `NULL_FPR = 0,00 % (0/400)`, `Classical = 0,00 %`, `3` triggere (`HIP12158`, `HIP36121`, `HIP72659`). Midlertidige checkpoints slettet.
+- **Stage 3 Zero-Forced-Negatives Forensik (`stage3_n35_forensic_vetting.py`):** Afsluttet `2026-12-03T22:34:20.120215+00:00` -> `18` rå HDF5-skanningssnit verificeret i RAM (`N35_TRIGGER_RAW_FORENSICS.json`) -> `3/3` triggere (`HIP12158` Globalstar/ISM `2483,7 MHz`, `HIP36121` ISM Wi-Fi `2448,5 MHz`, `HIP72659` `DM=0` spark/sweep `63,70σ`) + `16/16` haler fuldt afklaret (**`0` uafklarede ETI**).
+- **Statistiske milepæle (`250` All-Sky Sub-ms):** `COMBINED_ALLSKY_SUBMS_250STAR_EFF = 0,78420 %` (`< 0,80 %`), `RAW = 0,76459 %`, `COMBINED_CLEAN_RFI_LE80_EFF = 0,81691 %` (`< 1,00 %`, `240` stjerner), `COMBINED_SOUTH_PARKES_75STAR_EFF = 2,58124 %` (`< 3,00 %`), `COMBINED_NORTH_GBT_175STAR_EFF = 1,11843 %`.
+- **Figurproduktion & Eftersyn (`VISUAL_REVIEW_N35.json`):** `6/6` `300-DPI` PNG'er inspiceret via `read_file`; figur 3, 4 og 5 justeret og geninspiceret til fejlfri læsbarhed.
+- **Hygiene & Paritet:** `0` `.h5`/`.hdf5`/`.npy`/`.tmp`, `0` `dry_*`, `0` `checkpoints/`, `5/5` identiske hovedrapporter, ingen `setisearch/reports/`, identiske `WS35 == GIT35` filer og `N35_MANIFEST_SHA256.json`, gyldigt ZIP-arkiv og push til `origin/main`.
