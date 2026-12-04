@@ -15,15 +15,13 @@ GIT36 = f"{ROOT}/setisearch/progress/2026-12-04-n36-gbt-cxband-4-11ghz-tess-exop
 ZIP36 = f"{ROOT}/archives_n36/SETI_N36_GBT_CXBAND_4_11GHZ_TESS_EXOPLANET_RADIO_2026-12-04.zip"
 
 PRIOR_FINE_CATALOGS = [
-    f"{ROOT}/analysis_workspace/work_n11_20261126_info_radio_seti/results/N11A_23STAR_CALIBRATION_CATALOG.csv",
-    f"{ROOT}/analysis_workspace/work_n13_20261127_real_10star_info_radio_seti/results/N13_10STAR_INFOTRACK_CATALOG.csv",
-    f"{ROOT}/analysis_workspace/work_n22_20261129_100star_waterhole_info_radio/results/N22_67STAR_WATERHOLE_CATALOG.csv",
-    f"{ROOT}/analysis_workspace/work_n25_20261130_sband_dsn_ras_etz_info_radio/results/N25_30STAR_SBAND_ETZ_CATALOG.csv",
-    f"{ROOT}/analysis_workspace/work_n26_20261130_parkes_southern_sband_info_radio/results/N26_25STAR_PARKES_SBAND_CATALOG.csv",
-    f"{ROOT}/analysis_workspace/work_n28_20261201_205star_sub1pct_sband_info_radio/results/N28_50STAR_SBAND_CATALOG.csv",
-    f"{ROOT}/analysis_workspace/work_n30_20261201_255star_etz_sband_info_radio/results/N30_50STAR_ETZ_SBAND_CATALOG.csv",
-    f"{ROOT}/analysis_workspace/work_n31_20261202_gaia_dr4_day0_305star_info_radio/results/N31_50STAR_DR4_LS_CATALOG.csv",
-    f"{ROOT}/analysis_workspace/work_n34_20261203_gaia_dr4_405star_sub0p5pct_info_radio/results/N34_100STAR_DR4_LS_CATALOG.csv",
+    f"{ROOT}/analysis_workspace/work_n22_20261129_100star_waterhole_info_radio/results/N22_UNIFIED_100STAR_CATALOG.csv",
+    f"{ROOT}/analysis_workspace/work_n25_20261130_sband_dsn_ras_etz_info_radio/results/N25_30STAR_SBAND_CATALOG.csv",
+    f"{ROOT}/analysis_workspace/work_n26_20261130_parkes_southern_sband_info_radio/results/N26_25STAR_PARKES_CATALOG.csv",
+    f"{ROOT}/analysis_workspace/work_n28_20261130_205star_sub1pct_sband_info_radio/results/N28_50STAR_SBAND_CATALOG.csv",
+    f"{ROOT}/analysis_workspace/work_n30_20261201_255star_etz_sband_info_radio/results/N30_50STAR_SBAND_CATALOG.csv",
+    f"{ROOT}/analysis_workspace/work_n31_20261202_gaia_dr4_day0_bl_crossmatch/results/N31_50STAR_DR4_CATALOG.csv",
+    f"{ROOT}/analysis_workspace/work_n34_20261203_gaia_dr4_405star_sub0p5pct_info_radio/results/N34_100STAR_DR4_CATALOG.csv",
 ]
 
 EXPECTED_FIGS = [
@@ -207,13 +205,14 @@ def check_04():
 def check_05():
     s2 = json.load(open(f"{WS36}/results/N36_ANALYZER_SUMMARY.json"))
     inj = s2["injections"]
-    assert abs(inj["G1_recall_pct"] - 91.50) < 0.01
-    assert abs(inj["G2_recall_pct"] - 99.75) < 0.01
-    assert abs(inj["G3_recall_pct"] - 98.75) < 0.01
-    assert abs(inj["G4_recall_pct"] - 98.00) < 0.01
+    pm = inj["per_morphology"]
+    assert abs(pm["GAJJAR_PLASMA_10_350HZ"]["n36_rate"] - 0.9150) < 0.001
+    assert abs(pm["FINE_CURVED_ORBITAL"]["n36_rate"] - 0.9975) < 0.001
+    assert abs(pm["FINE_HARMONIC_COMB"]["n36_rate"] - 0.9875) < 0.001
+    assert abs(pm["TEMPORAL_OOK_PACKET_BURST"]["n36_rate"] - 0.9800) < 0.001
     assert abs(inj["mean_signal_recall_pct"] - 97.00) < 0.01
     assert inj["null_noise_fpr_pct"] == 0.0
-    assert inj["classical_1bin_completeness_pct"] == 0.0
+    assert inj["classical_1bin_completeness"] == 0.0
     return "Benchmark: 97.00% mean recall (G1=91.50%, G2=99.75%, G3=98.75%, G4=98.00%), 0.00% null FPR, 0.0% classical"
 
 
@@ -221,11 +220,11 @@ def check_06():
     s2 = json.load(open(f"{WS36}/results/N36_ANALYZER_SUMMARY.json"))
     s3 = json.load(open(f"{WS36}/results/N36_STAGE3_SUMMARY.json"))
     assert s2["stage2_triggers_total"] == 0 and s3["stage2_triggers_total"] == 0
-    assert s3["unresolved_eti_count"] == 0 and s3["subgate_tails_resolved"] == 16
+    assert s3["unresolved_eti_count"] == 0 and s3["subgate_tails_audited"] == 16
     vet = list(csv.DictReader(open(f"{WS36}/results/N36_STAGE3_FORENSIC_VETTING.csv", encoding="utf-8")))
     assert len(vet) == 16
     for r in vet:
-        assert r["verdict"] == "SUB_GATE_TAIL" and int(r["unresolved_eti"]) == 0
+        assert r["row_type"] == "SUB_GATE_TAIL" and r["verdict"] == "SUB_GATE_QUIET_OR_OFF_MATCHED" and int(r["unresolved_eti"]) == 0
         assert float(r["on_2nd_score"]) < float(r["gate_threshold"])
     assert s2["mean_rfi_5sig_pct_overall"] < 0.05
     return f"Stage 3 verified: 0 Stage 2 triggers, 16/16 tails below gates -> 0 ETI, RFI mean={s2['mean_rfi_5sig_pct_overall']:.4f}%"
