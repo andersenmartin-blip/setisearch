@@ -1,0 +1,99 @@
+{
+  "campaign": "SPOR_N37_GBT_CXBAND_4_11GHZ_SUBMS_INFO_PULSE_SETI",
+  "locked_utc": "2026-12-04T06:57:45.922812+00:00",
+  "prospective_blind_lock": true,
+  "zero_forced_negatives": true,
+  "cadences_target": 46,
+  "unique_stars_target": 26,
+  "scans_target": 276,
+  "raw_pixels_target": 9261023232,
+  "dt_us": 349.525333,
+  "bw_mhz": 375.0,
+  "windows": {
+    "GBT_C": {
+      "slab_name": "CH3OH_6668_SUBMS",
+      "target_freq_mhz": 6668.5192,
+      "c0": 3674,
+      "c1": 4698,
+      "sefd_jy": 10.0,
+      "cadences": 21
+    },
+    "GBT_X": {
+      "slab_name": "RAS_10650_SUBMS",
+      "target_freq_mhz": 10650.0,
+      "c0": 722,
+      "c1": 1746,
+      "sefd_jy": 15.0,
+      "cadences": 25
+    }
+  },
+  "thresholds": {
+    "P1": {
+      "d_samples": [
+        0.0,
+        16.0,
+        48.0
+      ],
+      "harmonics": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "thresh_3of3": 6.0,
+      "thresh_2of3": 7.0,
+      "off_at_f_veto": 6.2,
+      "on_off_ratio": 1.4
+    },
+    "P2": {
+      "boxcars_2x": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "min_abs_d": 16,
+      "thresh_2of3": 6.8,
+      "thresh_1of3": 8.4,
+      "off_veto": 6.5,
+      "on_off_ratio": 1.3
+    },
+    "P3": {
+      "t_widths": [
+        4,
+        16,
+        64
+      ],
+      "f_widths": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "thresh_2of3": 7.2,
+      "thresh_single": 8.8,
+      "off_veto": 6.6,
+      "on_off_ratio": 1.3,
+      "outband_max_ratio": 0.35
+    },
+    "P4": {
+      "n_slots": 64,
+      "top_k": 12,
+      "thresh_2of3": 6.5,
+      "thresh_3of3": 5.6,
+      "off_veto": 5.2,
+      "min_active_slots": 5,
+      "half_agree_min": 4
+    },
+    "CLASSICAL_18S": {
+      "thresh": 10.0,
+      "off_veto": 6.0
+    }
+  },
+  "benchmark_target": {
+    "trials_total": 2000,
+    "min_mean_recall_pct": 94.0,
+    "max_null_fpr_pct": 0.0
+  }
+}
