@@ -1,0 +1,9 @@
+# Spor N36 Verifikationslog (`2026-12-04`)
+
+- **Stage 0 Manifest (`stage0_n36_build_cxband_manifest.py`):** Afsluttet `exit code 0` (`390,79 s`). Skrev `inputs_n36_20261204/n36_gbt_cxband_46cadence_manifest.json` (`259.817 B`) med `46` kadencer (`21` `GBT_C`, `25` `GBT_X`), `276` scans (`16.581,5031 GiB`), `26` unikke TESS-stjerner (`20` dual C+X), `26/26` Gaia DR4-afstande (`36,81–6.050,55 pc`), `min_sep_prior = 1.031,01"` og `min_pair = 3.702,64"`.
+- **Dry-run (`--dry-run-cadences 2 --workers 2`):** `exit code 0` (`1.414,26 s`), `TIC154089169` C+X, `256` blokke, `96,875%` signal-recall, `0,00%` null FPR, `0,0%` klassisk baseline. Oprydning verificeret (`0` `dry_*` eller `checkpoints/`).
+- **Blind-lås:** `METHOD_LOCK.json` (`locked_utc = 2026-12-04T00:09:00.751093+00:00`) == `IMPLEMENTATION_LOCK.json` (`sealed_utc = 2026-12-04T00:09:00.751093+00:00`), alle 3 SHA-256 checksums låst før produktion.
+- **Stage 2 Produktion (`n36_cxband_info_radio_analyzer.py --workers 4`):** `exit code 0` (`6.475,98 s`), afsluttet `2026-12-04T01:57:07.662879+00:00`. Læste `28,7728 GiB` af `16,1929 TiB` (`576,29×` sparet). Rensede `5.824` blokke (`266,5572 MHz`), `0` Stage 2 triggers, `97,00%` gennemsnitlig 2.000-trial recall (`G1=91,50%`, `G2=99,75%`, `G3=98,75%`, `G4=98,00%`), `0,00%` `NULL_FPR`.
+- **Stage 3 Forensics (`stage3_n36_forensic_vetting.py`):** Afsluttet `2026-12-04T01:58:52.003662+00:00`. `16/16` sub-gate haler auditeret (`0` uopklarede ETI); `431` stjerner `L+S+C+X` lukket ved `0,46289%` EFF (`0,44440%` RAW), `163` exoplanetværter `1,20784%` EFF, `51.264` blokke `0,00388%` EFF.
+- **Visuel Inspektionsport (`VISUAL_REVIEW_N36.json`):** Alle 6 `300 DPI` PNG-figurer gennemgået individuelt (`all_passed: true`).
+- **Post-Push Release Audit:** Verificeret via `/usr/bin/python3 -S scripts/audit_n36_release.py` -> `N36_GBT_CXBAND_4_11GHZ_AUDIT: 12/12 PASSED` (inkl. non-rekursive `N35` og `N34` regressionstests).
