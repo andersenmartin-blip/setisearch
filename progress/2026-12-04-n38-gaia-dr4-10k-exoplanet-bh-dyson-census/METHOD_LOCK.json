@@ -1,0 +1,96 @@
+{
+  "schema": "SPOR_N38_METHOD_LOCK_V1",
+  "prospective_blind_lock": true,
+  "zero_forced_negatives": true,
+  "locked_utc": "2026-12-04T10:13:05.308242+00:00",
+  "campaign": "SPOR_N38_GAIA_DR4_10K_EXOPLANET_BH_DYSON_CENSUS",
+  "master_manifest_path": "/home/martin/SETI_Fortsaettelse_2026-11-14/inputs_n38_20261204/n38_dr4_exo_bh_manifest.json",
+  "master_manifest_sha256": "8471917932af334ab61bcdaf5d973b86948469d11fd995979af60656ee6b6ce2",
+  "target_unique_stars": 9707,
+  "dr4_exo_unique": 9581,
+  "dr4_transit_unique": 1007,
+  "dr4_bh_unique": 126,
+  "brand_new_vs_n21": 8862,
+  "hephaistos7_controls_target": 7,
+  "photometric_bands": [
+    "BP",
+    "G",
+    "RP",
+    "J",
+    "H",
+    "K",
+    "W1",
+    "W2",
+    "W3",
+    "W4"
+  ],
+  "hygiene_gates": {
+    "w1snr_min": 10.0,
+    "w2snr_min": 10.0,
+    "w3snr_min": 5.0,
+    "cc_flags_prefix3": "000",
+    "ext_flg": 0,
+    "ph_qual_prefix3_allowed": [
+      "A",
+      "B"
+    ],
+    "w3rchi2_max_exclusive": 3.0,
+    "nb_max": 2,
+    "na_exact": 0,
+    "w1sat_w2sat_w3sat_max_exclusive": 0.05,
+    "parallax_over_error_min": 5.0,
+    "unreliable_astrometry": false,
+    "unreliable_g_photometry": false,
+    "blended": false
+  },
+  "primary_dr4_clean_gate": {
+    "abs_b_min_deg": 5.0,
+    "ag_max": 1.0
+  },
+  "stage2_primary_dyson_trigger_gate": {
+    "e_w1_w3_min": 1.0,
+    "z_w1_w3_min": 8.0,
+    "delta_chi2_min": 25.0,
+    "t_ds_k_range": [
+      100.0,
+      700.0
+    ],
+    "gamma_min": 0.02
+  },
+  "hephaistos_precand_gate": {
+    "w1_w3_0_min": 1.0,
+    "delta_chi2_min": 20.0,
+    "t_ds_k_range": [
+      100.0,
+      700.0
+    ],
+    "gamma_min": 0.02
+  },
+  "benchmark_design": {
+    "rng_seed": 2026120438,
+    "total_trials": 3000,
+    "positive_trials": 2250,
+    "negative_trials": 750,
+    "tds_grid_k": [
+      150.0,
+      300.0,
+      500.0
+    ],
+    "gamma_grid": [
+      0.01,
+      0.05,
+      0.15,
+      0.3
+    ]
+  },
+  "dry_run_verification": {
+    "target_stars": 250,
+    "matched_stars": 248,
+    "primary_dr4_clean": 83,
+    "hephaistos7_matched": 7,
+    "hephaistos7_precand_recovered": 7,
+    "hephaistos7_stage2_triggered": 5,
+    "null_fpr_pct": 0.0,
+    "recall_gamma_0p05": 0.9833
+  }
+}
