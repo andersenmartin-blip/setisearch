@@ -1,0 +1,1072 @@
+{
+  "campaign": "SPOR_N40_BLC1_GRADE_MULTIEPOCH_FORENSICS_HIP44722_HIP14445_HIP73184",
+  "mode": "PRODUCTION",
+  "completed_utc": "2026-12-06T07:06:34.293465+00:00",
+  "elapsed_s": 1852.94,
+  "candidates_tested": 3,
+  "resolved_proven_rfi": 2,
+  "unresolved_eti_count": 1,
+  "total_bytes_streamed": 11909926016,
+  "calibration": {
+    "trials_total": 1000,
+    "signal_trials": 500,
+    "null_trials": 500,
+    "signal_recovery_pct": 89.6,
+    "false_exclusion_count": 0,
+    "false_exclusion_rate_pct": 0.0,
+    "null_false_trigger_pct": 0.0
+  },
+  "candidates": [
+    {
+      "star": "HIP44722",
+      "band_family": "GBT_S",
+      "freq_mhz": 2293.5640373,
+      "dist_pc": 14.5086,
+      "verdict": "UNRESOLVED_ETI_CANDIDATE",
+      "unresolved_eti": 1,
+      "exclusion_reasons": [],
+      "repeats_on_only": false,
+      "elapsed_s": 1837.62,
+      "bytes_streamed": 3740159401,
+      "f1": {
+        "excluded_by_f1": false,
+        "on_scan_peaks": [
+          {
+            "role": "A1",
+            "bin_local": 16449,
+            "top4_z": 19.406
+          },
+          {
+            "role": "A2",
+            "bin_local": 16452,
+            "top4_z": 6.032
+          },
+          {
+            "role": "A3",
+            "bin_local": 16455,
+            "top4_z": 5.978
+          }
+        ],
+        "on_scans_used_in_fit": 3,
+        "fitted_slope_bins_per_day": 378.118,
+        "fitted_drift_hz_per_s": -0.01223,
+        "off_scans_in_drift_tube": [
+          {
+            "role": "B1",
+            "mjd": 57660.64255787037,
+            "pred_bin_local": 16450,
+            "pred_freq_mhz": 2293.5640398,
+            "spec_z_max": 2.287,
+            "top4_z_max": 2.123,
+            "pix_z_max": 2.943,
+            "exceeds_f1_gate": false
+          },
+          {
+            "role": "C1",
+            "mjd": 57660.65049768519,
+            "pred_bin_local": 16453,
+            "pred_freq_mhz": 2293.5640315,
+            "spec_z_max": 3.57,
+            "top4_z_max": 1.726,
+            "pix_z_max": 2.481,
+            "exceeds_f1_gate": false
+          },
+          {
+            "role": "D1",
+            "mjd": 57660.65837962963,
+            "pred_bin_local": 16456,
+            "pred_freq_mhz": 2293.5640231,
+            "spec_z_max": 0.058,
+            "top4_z_max": 1.388,
+            "pix_z_max": 2.774,
+            "exceeds_f1_gate": false
+          }
+        ],
+        "max_off_spec_z": 3.57,
+        "max_off_top4_z": 2.123,
+        "max_off_pix_z": 2.943
+      },
+      "f2": {
+        "n_peers": 12,
+        "max_peer_top4_z": 4.302,
+        "excluded_by_f2": false,
+        "peers": [
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57660_54778_HIP43223_0014.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_32",
+            "mjd": 57660.63400462963,
+            "dt_hours": -0.348,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 2.782,
+            "match_top4_z": 3.067,
+            "match_pix_z": 3.879,
+            "exact_top4_z": 2.515,
+            "peak_freq_mhz": 2293.5642159,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57660_54426_HIP44295_0013.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_32",
+            "mjd": 57660.62993055556,
+            "dt_hours": -0.445,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 2.965,
+            "match_top4_z": 3.436,
+            "match_pix_z": 3.913,
+            "exact_top4_z": 2.601,
+            "peak_freq_mhz": 2293.5644506,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57660_54078_HIP43162_0012.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_32",
+            "mjd": 57660.62590277778,
+            "dt_hours": -0.542,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 3.072,
+            "match_top4_z": 2.894,
+            "match_pix_z": 4.112,
+            "exact_top4_z": 2.894,
+            "peak_freq_mhz": 2293.5639644,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57660_53729_HIP44295_0011.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_32",
+            "mjd": 57660.62186342593,
+            "dt_hours": -0.639,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 2.983,
+            "match_top4_z": 3.961,
+            "match_pix_z": 4.474,
+            "exact_top4_z": 2.379,
+            "peak_freq_mhz": 2293.5644142,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57660_53379_HIP43151_0010.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_32",
+            "mjd": 57660.6178125,
+            "dt_hours": -0.736,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 3.266,
+            "match_top4_z": 2.609,
+            "match_pix_z": 4.831,
+            "exact_top4_z": 2.502,
+            "peak_freq_mhz": 2293.5635677,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57660_53028_HIP44295_0009.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_32",
+            "mjd": 57660.61375,
+            "dt_hours": -0.834,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 2.877,
+            "match_top4_z": 3.388,
+            "match_pix_z": 4.539,
+            "exact_top4_z": 2.162,
+            "peak_freq_mhz": 2293.5644338,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57660_57311_HIP44897_0021.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_32",
+            "mjd": 57660.66332175926,
+            "dt_hours": 0.356,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 2.353,
+            "match_top4_z": 2.923,
+            "match_pix_z": 4.172,
+            "exact_top4_z": 2.777,
+            "peak_freq_mhz": 2293.5645316,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57660_52472_HIP53144_0008.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_32",
+            "mjd": 57660.60731481481,
+            "dt_hours": -0.988,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 2.915,
+            "match_top4_z": 3.654,
+            "match_pix_z": 4.001,
+            "exact_top4_z": 2.538,
+            "peak_freq_mhz": 2293.5642522,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "HIP13375_A1",
+            "relation": "CONTEMP_GBT_S",
+            "mjd": 57661.35710648148,
+            "dt_hours": 17.007,
+            "sep_arcsec": 352638.8,
+            "match_spec_z": 3.415,
+            "match_top4_z": 3.599,
+            "match_pix_z": 4.16,
+            "exact_top4_z": 2.772,
+            "peak_freq_mhz": 2293.5635453,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "HIP13375_B1",
+            "relation": "CONTEMP_GBT_S",
+            "mjd": 57661.36131944445,
+            "dt_hours": 17.108,
+            "sep_arcsec": 352638.8,
+            "match_spec_z": 2.224,
+            "match_top4_z": 2.601,
+            "match_pix_z": 4.321,
+            "exact_top4_z": 2.601,
+            "peak_freq_mhz": 2293.5640957,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "HIP13375_A2",
+            "relation": "CONTEMP_GBT_S",
+            "mjd": 57661.36552083334,
+            "dt_hours": 17.209,
+            "sep_arcsec": 352638.8,
+            "match_spec_z": 2.895,
+            "match_top4_z": 4.302,
+            "match_pix_z": 4.565,
+            "exact_top4_z": 2.251,
+            "peak_freq_mhz": 2293.5642997,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "HIP13375_C1",
+            "relation": "CONTEMP_GBT_S",
+            "mjd": 57661.36962962963,
+            "dt_hours": 17.307,
+            "sep_arcsec": 352638.8,
+            "match_spec_z": 3.3,
+            "match_top4_z": 2.446,
+            "match_pix_z": 3.98,
+            "exact_top4_z": 2.089,
+            "peak_freq_mhz": 2293.5643863,
+            "exceeds_f2_gate": false
+          }
+        ]
+      },
+      "f3": {
+        "wb_bandwidth_mhz": 23.438,
+        "wb_chunks_scanned": 8,
+        "n_wideband_rfi_peaks": 5,
+        "n_lookalikes_found": 0,
+        "excluded_by_f3": false,
+        "top_lookalikes": []
+      },
+      "f4": {
+        "mid_scans": [
+          {
+            "role": "A1",
+            "on_off": "ON",
+            "spec_z": 1.292,
+            "top4_z": 1.33,
+            "pix_z": 2.484
+          },
+          {
+            "role": "B1",
+            "on_off": "OFF",
+            "spec_z": 1.132,
+            "top4_z": 1.2,
+            "pix_z": 2.341
+          },
+          {
+            "role": "A2",
+            "on_off": "ON",
+            "spec_z": 1.118,
+            "top4_z": 1.245,
+            "pix_z": 2.922
+          },
+          {
+            "role": "C1",
+            "on_off": "OFF",
+            "spec_z": 0.944,
+            "top4_z": 0.981,
+            "pix_z": 2.389
+          },
+          {
+            "role": "A3",
+            "on_off": "ON",
+            "spec_z": 0.872,
+            "top4_z": 0.916,
+            "pix_z": 2.076
+          },
+          {
+            "role": "D1",
+            "on_off": "OFF",
+            "spec_z": 0.817,
+            "top4_z": 0.847,
+            "pix_z": 2.143
+          }
+        ],
+        "time_scans": [],
+        "mid_on_max": 2.922,
+        "mid_off_max": 2.389,
+        "excluded_by_f4": false
+      },
+      "f5": {
+        "n_epoch_scans": 0,
+        "ep_on_max": 0.0,
+        "ep_off_max": 0.0,
+        "ep_off_pix_max": 0.0,
+        "excluded_by_f5": false,
+        "repeats_on_only": false,
+        "epochs": []
+      }
+    },
+    {
+      "star": "HIP14445",
+      "band_family": "GBT_S",
+      "freq_mhz": 2295.5001647,
+      "dist_pc": 14.7154,
+      "verdict": "RESOLVED_PROVEN_RFI",
+      "unresolved_eti": 0,
+      "exclusion_reasons": [
+        "F1_DRIFT_PROJECTED_OFF_RFI(top4=8.88,spec=8.10)",
+        "F3_WIDEBAND_LOOKALIKES(n=2)"
+      ],
+      "repeats_on_only": false,
+      "elapsed_s": 1830.77,
+      "bytes_streamed": 3824961985,
+      "f1": {
+        "excluded_by_f1": true,
+        "on_scan_peaks": [
+          {
+            "role": "A1",
+            "bin_local": 16471,
+            "top4_z": 24.889
+          },
+          {
+            "role": "A2",
+            "bin_local": 16474,
+            "top4_z": 18.818
+          },
+          {
+            "role": "A3",
+            "bin_local": 16479,
+            "top4_z": 5.203
+          }
+        ],
+        "on_scans_used_in_fit": 3,
+        "fitted_slope_bins_per_day": 499.873,
+        "fitted_drift_hz_per_s": -0.01616,
+        "off_scans_in_drift_tube": [
+          {
+            "role": "B1",
+            "mjd": 57635.43261574074,
+            "pred_bin_local": 16473,
+            "pred_freq_mhz": 2295.5001729,
+            "spec_z_max": 4.78,
+            "top4_z_max": 4.583,
+            "pix_z_max": 4.503,
+            "exceeds_f1_gate": false
+          },
+          {
+            "role": "C1",
+            "mjd": 57635.440625,
+            "pred_bin_local": 16477,
+            "pred_freq_mhz": 2295.5001617,
+            "spec_z_max": 8.099,
+            "top4_z_max": 8.882,
+            "pix_z_max": 5.488,
+            "exceeds_f1_gate": true
+          },
+          {
+            "role": "D1",
+            "mjd": 57635.44862268519,
+            "pred_bin_local": 16481,
+            "pred_freq_mhz": 2295.5001505,
+            "spec_z_max": 2.957,
+            "top4_z_max": 4.677,
+            "pix_z_max": 5.213,
+            "exceeds_f1_gate": false
+          }
+        ],
+        "max_off_spec_z": 8.099,
+        "max_off_top4_z": 8.882,
+        "max_off_pix_z": 5.488
+      },
+      "f2": {
+        "n_peers": 12,
+        "max_peer_top4_z": 4.398,
+        "excluded_by_f2": false,
+        "peers": [
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57635_36680_Hip15598_0008.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_20",
+            "mjd": 57635.42453703703,
+            "dt_hours": -0.338,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 2.807,
+            "match_top4_z": 3.692,
+            "match_pix_z": 4.284,
+            "exact_top4_z": 2.433,
+            "peak_freq_mhz": 2295.5006227,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57635_36340_Gj144_0007.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_20",
+            "mjd": 57635.42060185185,
+            "dt_hours": -0.432,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 2.967,
+            "match_top4_z": 2.861,
+            "match_pix_z": 3.922,
+            "exact_top4_z": 2.77,
+            "peak_freq_mhz": 2295.5003433,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57635_35998_Hip15480_0006.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_20",
+            "mjd": 57635.41664351852,
+            "dt_hours": -0.528,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 3.102,
+            "match_top4_z": 3.097,
+            "match_pix_z": 4.101,
+            "exact_top4_z": 2.119,
+            "peak_freq_mhz": 2295.4997677,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57635_35657_Gj144_0005.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_20",
+            "mjd": 57635.41269675926,
+            "dt_hours": -0.622,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 3.998,
+            "match_top4_z": 3.864,
+            "match_pix_z": 4.812,
+            "exact_top4_z": 3.864,
+            "peak_freq_mhz": 2295.5002036,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57635_35316_Hip15477_0004.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_20",
+            "mjd": 57635.40875,
+            "dt_hours": -0.717,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 2.454,
+            "match_top4_z": 2.558,
+            "match_pix_z": 4.199,
+            "exact_top4_z": 2.524,
+            "peak_freq_mhz": 2295.5000695,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57635_34975_Gj144_0003.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_20",
+            "mjd": 57635.40480324074,
+            "dt_hours": -0.812,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 4.314,
+            "match_top4_z": 4.398,
+            "match_pix_z": 4.402,
+            "exact_top4_z": 4.398,
+            "peak_freq_mhz": 2295.5002176,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57635_39116_Hip14729_0015.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_20",
+            "mjd": 57635.452731481484,
+            "dt_hours": 0.339,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 2.902,
+            "match_top4_z": 3.491,
+            "match_pix_z": 4.955,
+            "exact_top4_z": 2.197,
+            "peak_freq_mhz": 2295.500374,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "spliced_blc0001020304050607_guppi_57635_39464_Hip13678_0016.gpuspec.0000.h5",
+            "relation": "SAME_SESSION_AGBT16B_999_20",
+            "mjd": 57635.45675925926,
+            "dt_hours": 0.435,
+            "sep_arcsec": 9999.0,
+            "match_spec_z": 3.03,
+            "match_top4_z": 3.085,
+            "match_pix_z": 5.186,
+            "exact_top4_z": 2.803,
+            "peak_freq_mhz": 2295.4996923,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "HIP15197_A1",
+            "relation": "CONTEMP_GBT_S",
+            "mjd": 57635.525092592594,
+            "dt_hours": 2.075,
+            "sep_arcsec": 39710.5,
+            "match_spec_z": 3.113,
+            "match_top4_z": 3.62,
+            "match_pix_z": 4.22,
+            "exact_top4_z": 2.008,
+            "peak_freq_mhz": 2295.5003405,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "HIP15197_B1",
+            "relation": "CONTEMP_GBT_S",
+            "mjd": 57635.529027777775,
+            "dt_hours": 2.17,
+            "sep_arcsec": 39710.5,
+            "match_spec_z": 2.914,
+            "match_top4_z": 3.044,
+            "match_pix_z": 3.959,
+            "exact_top4_z": 2.605,
+            "peak_freq_mhz": 2295.4999549,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "HIP15197_A2",
+            "relation": "CONTEMP_GBT_S",
+            "mjd": 57635.53297453704,
+            "dt_hours": 2.264,
+            "sep_arcsec": 39710.5,
+            "match_spec_z": 3.618,
+            "match_top4_z": 3.181,
+            "match_pix_z": 3.93,
+            "exact_top4_z": 2.657,
+            "peak_freq_mhz": 2295.5005053,
+            "exceeds_f2_gate": false
+          },
+          {
+            "star_or_file": "HIP15197_C1",
+            "relation": "CONTEMP_GBT_S",
+            "mjd": 57635.53690972222,
+            "dt_hours": 2.359,
+            "sep_arcsec": 39710.5,
+            "match_spec_z": 2.796,
+            "match_top4_z": 3.608,
+            "match_pix_z": 4.386,
+            "exact_top4_z": 2.527,
+            "peak_freq_mhz": 2295.5000276,
+            "exceeds_f2_gate": false
+          }
+        ]
+      },
+      "f3": {
+        "wb_bandwidth_mhz": 23.438,
+        "wb_chunks_scanned": 8,
+        "n_wideband_rfi_peaks": 7,
+        "n_lookalikes_found": 2,
+        "excluded_by_f3": true,
+        "top_lookalikes": [
+          {
+            "freq_mhz": 2288.446173,
+            "delta_khz": -7053.99,
+            "on_top4_2nd": 0.39,
+            "off_top4_max": 21.428,
+            "on_spec_2nd": 0.22,
+            "off_spec_max": 17.813,
+            "on_time_pearson_r": 0.845,
+            "coarse_alias_rem_mhz": 1.19462,
+            "comb_1mhz_rem_mhz": 0.05399
+          },
+          {
+            "freq_mhz": 2288.424176,
+            "delta_khz": -7075.99,
+            "on_top4_2nd": -0.359,
+            "off_top4_max": 30.761,
+            "on_spec_2nd": -0.286,
+            "off_spec_max": 20.822,
+            "on_time_pearson_r": 0.722,
+            "coarse_alias_rem_mhz": 1.21661,
+            "comb_1mhz_rem_mhz": 0.07599
+          }
+        ]
+      },
+      "f4": {
+        "mid_scans": [
+          {
+            "role": "A1",
+            "on_off": "ON",
+            "spec_z": 0.501,
+            "top4_z": 0.836,
+            "pix_z": 1.866
+          },
+          {
+            "role": "B1",
+            "on_off": "OFF",
+            "spec_z": 0.675,
+            "top4_z": 2.128,
+            "pix_z": 3.066
+          },
+          {
+            "role": "A2",
+            "on_off": "ON",
+            "spec_z": 0.512,
+            "top4_z": 0.724,
+            "pix_z": 1.882
+          },
+          {
+            "role": "C1",
+            "on_off": "OFF",
+            "spec_z": 0.495,
+            "top4_z": 0.635,
+            "pix_z": 1.891
+          },
+          {
+            "role": "A3",
+            "on_off": "ON",
+            "spec_z": 0.534,
+            "top4_z": 0.481,
+            "pix_z": 1.736
+          },
+          {
+            "role": "D1",
+            "on_off": "OFF",
+            "spec_z": 0.523,
+            "top4_z": 0.585,
+            "pix_z": 1.79
+          }
+        ],
+        "time_scans": [],
+        "mid_on_max": 1.882,
+        "mid_off_max": 3.066,
+        "excluded_by_f4": false
+      },
+      "f5": {
+        "n_epoch_scans": 0,
+        "ep_on_max": 0.0,
+        "ep_off_max": 0.0,
+        "ep_off_pix_max": 0.0,
+        "excluded_by_f5": false,
+        "repeats_on_only": false,
+        "epochs": []
+      }
+    },
+    {
+      "star": "HIP73184",
+      "band_family": "PARKES_S",
+      "freq_mhz": 3263.0004147,
+      "dist_pc": 5.8852,
+      "verdict": "RESOLVED_PROVEN_RFI",
+      "unresolved_eti": 0,
+      "exclusion_reasons": [
+        "F2_SKY_SEPARATED_PEER_RFI(top4=18.73)",
+        "F5_MULTIEPOCH_OFF_PERSISTENCE(t4=13.18,pix=7.44)"
+      ],
+      "repeats_on_only": false,
+      "elapsed_s": 1790.08,
+      "bytes_streamed": 4344804630,
+      "f1": {
+        "excluded_by_f1": false,
+        "on_scan_peaks": [
+          {
+            "role": "A1",
+            "bin_local": 16453,
+            "top4_z": 6.456
+          },
+          {
+            "role": "A2",
+            "bin_local": 16465,
+            "top4_z": 4.837
+          },
+          {
+            "role": "A3",
+            "bin_local": 16462,
+            "top4_z": 8.814
+          }
+        ],
+        "on_scans_used_in_fit": 2,
+        "fitted_slope_bins_per_day": 558.621,
+        "fitted_drift_hz_per_s": 0.01806,
+        "off_scans_in_drift_tube": [
+          {
+            "role": "B1",
+            "mjd": 57805.83023148148,
+            "pred_bin_local": 16455,
+            "pred_freq_mhz": 3263.0004368,
+            "spec_z_max": 1.453,
+            "top4_z_max": 0.559,
+            "pix_z_max": 3.696,
+            "exceeds_f1_gate": false
+          },
+          {
+            "role": "C1",
+            "mjd": 57805.83834490741,
+            "pred_bin_local": 16460,
+            "pred_freq_mhz": 3263.0004508,
+            "spec_z_max": 2.277,
+            "top4_z_max": 2.446,
+            "pix_z_max": 3.479,
+            "exceeds_f1_gate": false
+          },
+          {
+            "role": "D1",
+            "mjd": 57805.84642361111,
+            "pred_bin_local": 16464,
+            "pred_freq_mhz": 3263.0004619,
+            "spec_z_max": 2.014,
+            "top4_z_max": 5.003,
+            "pix_z_max": 4.761,
+            "exceeds_f1_gate": false
+          }
+        ],
+        "max_off_spec_z": 2.277,
+        "max_off_top4_z": 5.003,
+        "max_off_pix_z": 4.761
+      },
+      "f2": {
+        "n_peers": 6,
+        "max_peer_top4_z": 18.73,
+        "excluded_by_f2": true,
+        "peers": [
+          {
+            "star_or_file": "HIP7751_A1",
+            "relation": "CONTEMP_PARKES_S",
+            "mjd": 57807.240381944444,
+            "dt_hours": 33.697,
+            "sep_arcsec": 362363.5,
+            "match_spec_z": 18.123,
+            "match_top4_z": 15.421,
+            "match_pix_z": 8.815,
+            "exact_top4_z": 3.631,
+            "peak_freq_mhz": 3263.0003278,
+            "exceeds_f2_gate": true
+          },
+          {
+            "star_or_file": "HIP7751_B1",
+            "relation": "CONTEMP_PARKES_S",
+            "mjd": 57807.2443287037,
+            "dt_hours": 33.792,
+            "sep_arcsec": 362363.5,
+            "match_spec_z": 17.101,
+            "match_top4_z": 13.68,
+            "match_pix_z": 8.644,
+            "exact_top4_z": 13.68,
+            "peak_freq_mhz": 3263.0003334,
+            "exceeds_f2_gate": true
+          },
+          {
+            "star_or_file": "HIP7751_A2",
+            "relation": "CONTEMP_PARKES_S",
+            "mjd": 57807.24826388889,
+            "dt_hours": 33.886,
+            "sep_arcsec": 362363.5,
+            "match_spec_z": 19.319,
+            "match_top4_z": 15.534,
+            "match_pix_z": 8.195,
+            "exact_top4_z": 15.534,
+            "peak_freq_mhz": 3263.000339,
+            "exceeds_f2_gate": true
+          },
+          {
+            "star_or_file": "HIP7751_C1",
+            "relation": "CONTEMP_PARKES_S",
+            "mjd": 57807.25221064815,
+            "dt_hours": 33.981,
+            "sep_arcsec": 362363.5,
+            "match_spec_z": 17.078,
+            "match_top4_z": 15.465,
+            "match_pix_z": 9.486,
+            "exact_top4_z": 15.465,
+            "peak_freq_mhz": 3263.0003446,
+            "exceeds_f2_gate": true
+          },
+          {
+            "star_or_file": "HIP7751_A3",
+            "relation": "CONTEMP_PARKES_S",
+            "mjd": 57807.25614583334,
+            "dt_hours": 34.075,
+            "sep_arcsec": 362363.5,
+            "match_spec_z": 22.88,
+            "match_top4_z": 18.73,
+            "match_pix_z": 9.036,
+            "exact_top4_z": 18.73,
+            "peak_freq_mhz": 3263.0003446,
+            "exceeds_f2_gate": true
+          },
+          {
+            "star_or_file": "HIP7751_D1",
+            "relation": "CONTEMP_PARKES_S",
+            "mjd": 57807.260196759256,
+            "dt_hours": 34.172,
+            "sep_arcsec": 362363.5,
+            "match_spec_z": 23.71,
+            "match_top4_z": 15.99,
+            "match_pix_z": 8.153,
+            "exact_top4_z": 15.99,
+            "peak_freq_mhz": 3263.0003418,
+            "exceeds_f2_gate": true
+          }
+        ]
+      },
+      "f3": {
+        "wb_bandwidth_mhz": 23.438,
+        "wb_chunks_scanned": 8,
+        "n_wideband_rfi_peaks": 1,
+        "n_lookalikes_found": 0,
+        "excluded_by_f3": false,
+        "top_lookalikes": []
+      },
+      "f4": {
+        "mid_scans": [],
+        "time_scans": [],
+        "mid_on_max": 0.0,
+        "mid_off_max": 0.0,
+        "excluded_by_f4": false
+      },
+      "f5": {
+        "n_epoch_scans": 22,
+        "ep_on_max": 15.094,
+        "ep_off_max": 13.184,
+        "ep_off_pix_max": 7.441,
+        "excluded_by_f5": true,
+        "repeats_on_only": false,
+        "epochs": [
+          {
+            "epoch_mjd": 57809.8245,
+            "dt_days": 3.99,
+            "on_off": "ON",
+            "target_label": "HIP73184_S",
+            "match_spec_z": 13.626,
+            "match_top4_z": 15.094,
+            "match_pix_z": 9.063,
+            "exact_top4_z": 15.094,
+            "peak_freq_mhz": 3263.0003977
+          },
+          {
+            "epoch_mjd": 57809.8285,
+            "dt_days": 3.99,
+            "on_off": "OFF",
+            "target_label": "HIP73184_R",
+            "match_spec_z": 13.184,
+            "match_top4_z": 10.321,
+            "match_pix_z": 7.012,
+            "exact_top4_z": 10.321,
+            "peak_freq_mhz": 3263.0004033
+          },
+          {
+            "epoch_mjd": 57846.6238,
+            "dt_days": 40.79,
+            "on_off": "ON",
+            "target_label": "HIP73184_S",
+            "match_spec_z": 2.415,
+            "match_top4_z": 3.414,
+            "match_pix_z": 3.764,
+            "exact_top4_z": 1.958,
+            "peak_freq_mhz": 3263.0000931
+          },
+          {
+            "epoch_mjd": 57846.6278,
+            "dt_days": 40.79,
+            "on_off": "OFF",
+            "target_label": "HIP73184_R",
+            "match_spec_z": 5.217,
+            "match_top4_z": 7.428,
+            "match_pix_z": 7.441,
+            "exact_top4_z": 2.398,
+            "peak_freq_mhz": 3263.0009034
+          },
+          {
+            "epoch_mjd": 57847.6672,
+            "dt_days": 41.83,
+            "on_off": "ON",
+            "target_label": "HIP73184_S",
+            "match_spec_z": 3.776,
+            "match_top4_z": 4.044,
+            "match_pix_z": 4.359,
+            "exact_top4_z": 2.483,
+            "peak_freq_mhz": 3263.0001295
+          },
+          {
+            "epoch_mjd": 57847.6712,
+            "dt_days": 41.83,
+            "on_off": "OFF",
+            "target_label": "HIP73184_R",
+            "match_spec_z": 5.03,
+            "match_top4_z": 9.682,
+            "match_pix_z": 6.218,
+            "exact_top4_z": 4.177,
+            "peak_freq_mhz": 3263.0008978
+          },
+          {
+            "epoch_mjd": 57850.7209,
+            "dt_days": 44.88,
+            "on_off": "ON",
+            "target_label": "HIP73184_S",
+            "match_spec_z": 5.783,
+            "match_top4_z": 9.999,
+            "match_pix_z": 6.974,
+            "exact_top4_z": 2.985,
+            "peak_freq_mhz": 3263.0008447
+          },
+          {
+            "epoch_mjd": 57850.7249,
+            "dt_days": 44.89,
+            "on_off": "OFF",
+            "target_label": "HIP73184_R",
+            "match_spec_z": 3.135,
+            "match_top4_z": 3.654,
+            "match_pix_z": 4.012,
+            "exact_top4_z": 3.654,
+            "peak_freq_mhz": 3263.0004619
+          },
+          {
+            "epoch_mjd": 57854.726,
+            "dt_days": 48.89,
+            "on_off": "ON",
+            "target_label": "HIP73184_S",
+            "match_spec_z": 2.842,
+            "match_top4_z": 2.57,
+            "match_pix_z": 3.836,
+            "exact_top4_z": 2.19,
+            "peak_freq_mhz": 3262.9999814
+          },
+          {
+            "epoch_mjd": 57854.73,
+            "dt_days": 48.89,
+            "on_off": "OFF",
+            "target_label": "HIP73184_R",
+            "match_spec_z": 3.074,
+            "match_top4_z": 3.083,
+            "match_pix_z": 3.894,
+            "exact_top4_z": 1.988,
+            "peak_freq_mhz": 3263.0002161
+          },
+          {
+            "epoch_mjd": 57904.5533,
+            "dt_days": 98.72,
+            "on_off": "ON",
+            "target_label": "HIP73184_S",
+            "match_spec_z": 2.829,
+            "match_top4_z": 2.644,
+            "match_pix_z": 4.035,
+            "exact_top4_z": 2.32,
+            "peak_freq_mhz": 3263.00061
+          },
+          {
+            "epoch_mjd": 57904.5573,
+            "dt_days": 98.72,
+            "on_off": "OFF",
+            "target_label": "HIP73184_R",
+            "match_spec_z": 2.926,
+            "match_top4_z": 2.686,
+            "match_pix_z": 4.417,
+            "exact_top4_z": 2.686,
+            "peak_freq_mhz": 3263.0004089
+          },
+          {
+            "epoch_mjd": 57910.4521,
+            "dt_days": 104.62,
+            "on_off": "ON",
+            "target_label": "HIP73184_S",
+            "match_spec_z": 2.991,
+            "match_top4_z": 3.504,
+            "match_pix_z": 3.846,
+            "exact_top4_z": 2.511,
+            "peak_freq_mhz": 3263.0001155
+          },
+          {
+            "epoch_mjd": 57910.4562,
+            "dt_days": 104.62,
+            "on_off": "OFF",
+            "target_label": "HIP73184_R",
+            "match_spec_z": 2.468,
+            "match_top4_z": 3.09,
+            "match_pix_z": 4.106,
+            "exact_top4_z": 2.096,
+            "peak_freq_mhz": 3263.0002105
+          },
+          {
+            "epoch_mjd": 57932.4639,
+            "dt_days": 126.63,
+            "on_off": "ON",
+            "target_label": "HIP73184_S",
+            "match_spec_z": 2.816,
+            "match_top4_z": 2.595,
+            "match_pix_z": 3.593,
+            "exact_top4_z": 1.842,
+            "peak_freq_mhz": 3263.0002049
+          },
+          {
+            "epoch_mjd": 57932.468,
+            "dt_days": 126.63,
+            "on_off": "OFF",
+            "target_label": "HIP73184_R",
+            "match_spec_z": 2.978,
+            "match_top4_z": 3.076,
+            "match_pix_z": 4.13,
+            "exact_top4_z": 2.074,
+            "peak_freq_mhz": 3262.9999506
+          },
+          {
+            "epoch_mjd": 57933.4402,
+            "dt_days": 127.6,
+            "on_off": "ON",
+            "target_label": "HIP73184_S",
+            "match_spec_z": 3.161,
+            "match_top4_z": 2.681,
+            "match_pix_z": 5.479,
+            "exact_top4_z": 2.598,
+            "peak_freq_mhz": 3263.0006827
+          },
+          {
+            "epoch_mjd": 57933.4442,
+            "dt_days": 127.61,
+            "on_off": "OFF",
+            "target_label": "HIP73184_R",
+            "match_spec_z": 3.462,
+            "match_top4_z": 3.056,
+            "match_pix_z": 4.607,
+            "exact_top4_z": 2.58,
+            "peak_freq_mhz": 3263.0007581
+          },
+          {
+            "epoch_mjd": 57939.4569,
+            "dt_days": 133.62,
+            "on_off": "ON",
+            "target_label": "HIP73184_S",
+            "match_spec_z": 2.548,
+            "match_top4_z": 3.518,
+            "match_pix_z": 4.425,
+            "exact_top4_z": 2.201,
+            "peak_freq_mhz": 3263.000705
+          },
+          {
+            "epoch_mjd": 57939.4609,
+            "dt_days": 133.62,
+            "on_off": "OFF",
+            "target_label": "HIP73184_R",
+            "match_spec_z": 2.963,
+            "match_top4_z": 3.416,
+            "match_pix_z": 4.779,
+            "exact_top4_z": 3.324,
+            "peak_freq_mhz": 3263.0002608
+          },
+          {
+            "epoch_mjd": 57940.4492,
+            "dt_days": 134.61,
+            "on_off": "ON",
+            "target_label": "HIP73184_S",
+            "match_spec_z": 2.97,
+            "match_top4_z": 3.009,
+            "match_pix_z": 4.019,
+            "exact_top4_z": 2.543,
+            "peak_freq_mhz": 3262.9999367
+          },
+          {
+            "epoch_mjd": 57940.4532,
+            "dt_days": 134.62,
+            "on_off": "OFF",
+            "target_label": "HIP73184_R",
+            "match_spec_z": 2.934,
+            "match_top4_z": 3.356,
+            "match_pix_z": 3.958,
+            "exact_top4_z": 2.812,
+            "peak_freq_mhz": 3263.000082
+          }
+        ]
+      }
+    }
+  ]
+}

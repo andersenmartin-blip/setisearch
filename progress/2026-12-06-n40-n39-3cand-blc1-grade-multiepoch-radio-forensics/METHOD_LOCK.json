@@ -1,0 +1,56 @@
+{
+  "campaign": "SPOR_N40_BLC1_GRADE_MULTIEPOCH_FORENSICS_HIP44722_HIP14445_HIP73184",
+  "locked_utc": "2026-12-06T06:35:35.382198+00:00",
+  "prospective_blind_lock": true,
+  "zero_forced_negatives": true,
+  "radio_only": true,
+  "targets": [
+    "HIP44722",
+    "HIP14445",
+    "HIP73184"
+  ],
+  "thresholds": {
+    "F1_drift_off": {
+      "spec_z_min": 7.0,
+      "top4_z_min": 8.5,
+      "pix_z_min": 8.5,
+      "half_width_bins": 4,
+      "on_fit_min_top4_z": 5.0
+    },
+    "F2_peer_scans": {
+      "spec_z_min": 8.0,
+      "top4_z_min": 9.0,
+      "pix_z_min": 9.5,
+      "match_half_khz": 0.5,
+      "min_sky_sep_deg": 1.0
+    },
+    "F3_wideband_lookalikes": {
+      "score_min": 8.0,
+      "zero_mean_pearson_r_min": 0.7,
+      "coarse_alias_rem_mhz_max": 0.0005,
+      "comb_1mhz_rem_mhz_max": 0.0002,
+      "comb_pearson_r_min": 0.45,
+      "min_independent_lookalikes": 2,
+      "exclusion_radius_khz": 100.0,
+      "nms_sep_bins": 2048,
+      "coarse_chunks": 8,
+      "bandwidth_mhz": 23.4375
+    },
+    "F4_multiresolution_mid": {
+      "off_spec_or_pix_min": 7.5
+    },
+    "F5_multiepoch": {
+      "off_spec_or_top4_min": 8.5,
+      "off_pix_min": 9.5,
+      "on_repeat_min": 8.0,
+      "on_repeat_max_off": 5.0
+    }
+  },
+  "calibration_gates": {
+    "trials_total": 1000,
+    "min_signal_recovery_pct": 90.0,
+    "max_false_exclusion_rate_pct": 0.5,
+    "max_null_false_trigger_pct": 0.0
+  },
+  "manifest_sha256": "41d3febf48f3591b39fc89c41dc8936d177776a3008385f4de8e62ca9131200b"
+}
