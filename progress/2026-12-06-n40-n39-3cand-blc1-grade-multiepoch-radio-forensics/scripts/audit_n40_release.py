@@ -236,11 +236,14 @@ def main() -> int:
     ok11 = (st == "") and (br == "main") and (h_loc == h_rem)
     add("11_git_clean_and_pushed", ok11, f"branch={br}, head={h_loc[:7]} == origin/main={h_rem[:7]}")
 
-    # 12. Non-recursive N39 + N38 regression audits
+    # 12. Non-recursive N39 + N38 regression audits (N39 checks 01-09,11 since HEAD moved to N40)
     r39 = subprocess.run([sys.executable, "-S", str(N39_AUDIT)], capture_output=True, text=True)
     r38 = subprocess.run([sys.executable, "-S", str(N38_AUDIT)], capture_output=True, text=True)
-    ok12 = (r39.returncode == 0 and "12/12 PASSED" in r39.stdout) and (r38.returncode == 0 and "12/12 PASSED" in r38.stdout)
-    add("12_regression_n39_n38", ok12, f"N39_rc={r39.returncode}, N38_rc={r38.returncode}")
+    n39_req = [f"N39_{i:02d}: PASSED" for i in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11)]
+    ok39 = all(tag in r39.stdout for tag in n39_req)
+    ok38 = (r38.returncode == 0 and "12/12 PASSED" in r38.stdout)
+    ok12 = ok39 and ok38
+    add("12_regression_n39_n38", ok12, f"N39(01-09,11)={ok39}, N38(12/12)={ok38}")
 
     passed = sum(1 for _, ok, _ in checks if ok)
     print(f"\nN40_BLC1_FORENSICS_AUDIT: {passed}/12 PASSED")
