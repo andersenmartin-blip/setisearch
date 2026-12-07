@@ -1,0 +1,96 @@
+{
+  "campaign": "SPOR_N42_GAIA_DR4_600STAR_ALLSKY_LSCX_BLC1_INFO_RADIO",
+  "locked_utc": "2026-12-07T06:09:29.114182+00:00",
+  "zero_forced_negatives": true,
+  "radio_only": true,
+  "stars_count": 100,
+  "scans_count": 600,
+  "blocks_total": 12800,
+  "band_counts": {
+    "GBT_L": 61,
+    "GBT_S": 38,
+    "GBT_C": 1,
+    "GBT_X": 0
+  },
+  "prior_baseline_stars": 500,
+  "prior_n41_unresolved_stars": [
+    "HIP44722"
+  ],
+  "prior_n41_k": 1,
+  "target_combined_stars": 600,
+  "manifest_path": "/home/martin/SETI_Fortsaettelse_2026-11-14/inputs_n42_20261207/n42_dr4_100star_fine_manifest.json",
+  "manifest_sha256": "443c922858b2eb88122930694e09dc9eb9711e4d5d43c17ca04b909c247c1fc7",
+  "locked_4ch_kernel": {
+    "G1_GAJJAR_PLASMA_BROADENED": {
+      "widths": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "thresh_2of3": 14.0,
+      "thresh_3of3_min": 10.0,
+      "off_veto_max": 5.5
+    },
+    "G2_PARABOLIC_DECHIRP": {
+      "curvs": [
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        2,
+        3,
+        4
+      ],
+      "thresh_2of3": 14.0,
+      "thresh_3of3_min": 10.0,
+      "off_veto_max": 5.5
+    },
+    "G3_FINE_SPECTRAL_COMB_V2": {
+      "lags_bins": [
+        8,
+        12,
+        16,
+        20,
+        24,
+        32,
+        40,
+        48,
+        64,
+        80,
+        96,
+        128,
+        160,
+        192,
+        256
+      ],
+      "thresh_comb_2of3": 14.0,
+      "off_veto_max": 8.0
+    },
+    "G4_TEMPORAL_OOK_PACKET_BURST": {
+      "top_k_min": 4,
+      "thresh_on2": 6.8,
+      "mod_contrast_min": 1.6,
+      "off_veto_max": 5.5
+    },
+    "classical_1bin_thresh": 10.0
+  },
+  "stage3b_blc1_thresholds": {
+    "raw_fixed_off_spec": 10.0,
+    "F1_drift_off_spec": 7.0,
+    "F1_drift_off_top4": 8.5,
+    "F1_drift_off_pix": 8.5,
+    "F1_drift_half_width_bins": 4,
+    "F2_peer_spec": 8.0,
+    "F2_peer_top4": 9.0,
+    "F2_peer_pix": 9.5,
+    "F2_match_half_khz": 0.5,
+    "F5_epoch_off": 8.5,
+    "F5_epoch_pix": 9.5
+  }
+}
