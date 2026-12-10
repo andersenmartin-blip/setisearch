@@ -1,0 +1,78 @@
+{
+  "campaign": "SPOR_N43_N42_2CAND_BLC1_EXHAUSTIVE_RADIO_FORENSICS",
+  "locked_utc": "2026-12-10T06:00:05.721512+00:00",
+  "prospective_blind_lock": true,
+  "zero_forced_negatives": true,
+  "radio_only": true,
+  "targets": [
+    {
+      "trigger_id": "HIP43726_A",
+      "star": "HIP43726",
+      "band_family": "GBT_L",
+      "freq_mhz": 1417.9659686,
+      "dist_pc": 16.8743
+    },
+    {
+      "trigger_id": "HIP43726_B",
+      "star": "HIP43726",
+      "band_family": "GBT_L",
+      "freq_mhz": 1417.9661473,
+      "dist_pc": 16.8743
+    },
+    {
+      "trigger_id": "HIP108156",
+      "star": "HIP108156",
+      "band_family": "GBT_L",
+      "freq_mhz": 1420.0051108,
+      "dist_pc": 20.3846
+    }
+  ],
+  "thresholds": {
+    "P1_session_and_contemp_peers": {
+      "spec_z_min": 8.0,
+      "top4_z_min": 9.0,
+      "pix_z_min": 9.5,
+      "match_half_khz": 0.5,
+      "drift_extrap_max_hours": 3.0
+    },
+    "P2_subms_349us_time": {
+      "burst_w_samples": [
+        16,
+        64,
+        256
+      ],
+      "burst_z_min": 8.5,
+      "fft_pair_z_min": 9.0,
+      "fft_tol_hz": 0.05
+    },
+    "P3_wideband_8chunks_and_harmonics": {
+      "score_min": 8.0,
+      "zero_mean_pearson_r_min": 0.7,
+      "min_independent_lookalikes": 2,
+      "exclusion_radius_khz": 100.0,
+      "nms_sep_bins": 2048,
+      "coarse_chunks": 8
+    },
+    "P4_2d_ncc_and_drift_projected_off": {
+      "window_khz": 50.0,
+      "off_top4_z_min": 8.5,
+      "ncc_min": 0.78,
+      "off_drift_proj_top4_z_min": 9.0,
+      "off_drift_proj_spec_z_min": 8.0
+    },
+    "P5_midres_1s_and_jpl_horizons": {
+      "midres_broadband_z_min": 9.0,
+      "midres_pearson_r_min": 0.7,
+      "max_sep_deg": 15.0,
+      "drift_tol_hz_s": 0.005,
+      "spacecraft_queried": 38
+    },
+    "P6_calibration": {
+      "trials_total": 1000,
+      "min_signal_recovery_pct": 90.0,
+      "max_false_exclusion_rate_pct": 0.0,
+      "max_null_false_trigger_pct": 0.0
+    }
+  },
+  "manifest_sha256": "bb24e54d2fdfade13fff8c39a0a9d3895d2fb06313fb821dd8bcb158de530f46"
+}

@@ -1,0 +1,43 @@
+{
+  "campaign": "SPOR_N43_N42_2CAND_BLC1_EXHAUSTIVE_RADIO_FORENSICS",
+  "reviewed_utc": "2026-12-10T06:49:00+00:00",
+  "all_passed": true,
+  "figures": [
+    {
+      "file": "fig01_n43_dynamic_spectra_3triggers.png",
+      "inspected": true,
+      "status": "PASS",
+      "notes": "3x6 A1-D1 dynamic waterfalls for HIP43726_A, HIP43726_B, HIP108156; crisp labels, zero clipping, intermittent OFF return in C1/D1 and narrowband drifting carrier in HIP108156 clearly visible."
+    },
+    {
+      "file": "fig02_n43_p1_session_contemp_peers.png",
+      "inspected": true,
+      "status": "PASS",
+      "notes": "Re-inspected after moving legends to upper center gap; zero point occlusion across all 36 (HIP43726) and 59 (HIP108156) peers plus crisp Top-10 horizontal bars."
+    },
+    {
+      "file": "fig03_n43_p2_subms_349us_time_fft.png",
+      "inspected": true,
+      "status": "PASS",
+      "notes": "Re-inspected after fixing symlog y-limits (-0.5..6000 top, -0.5..16 bottom); clear 394.8 sigma / 73.9 sigma ON+OFF periodic Welch FFT peak at 1.75-1.79 Hz in HIP43726 vs clean noise floor in HIP108156."
+    },
+    {
+      "file": "fig04_n43_p3_wideband_23mhz_lookalikes.png",
+      "inspected": true,
+      "status": "PASS",
+      "notes": "Re-inspected after expanding symlog y-headroom; 23.79/23.44 MHz wideband spectra and correlation-vs-SNR plots cleanly show 3 wideband lookalikes per HIP43726 trigger at r>=0.79 vs 0 for HIP108156."
+    },
+    {
+      "file": "fig05_n43_p4_ncc_p5_midres_horizons.png",
+      "inspected": true,
+      "status": "PASS",
+      "notes": "Re-inspected after adding headroom above P4a/b bars (ylim 17.2/18.2); legends no longer touch bars or threshold lines; P4b drift-projected OFF >11 sigma across all 3 triggers plus P5a/b panels crisp."
+    },
+    {
+      "file": "fig06_n43_p6_calibration_600star_bounds.png",
+      "inspected": true,
+      "status": "PASS",
+      "notes": "Re-inspected after adding top margin above 6.0 sigma OFF-veto line; 1000-trial P6 calibration (98.40% recall, 0.00% false exclusion, 0.00% null FPR) and 600-star Jeffreys 95% update (1.22% -> 0.68%) completely legible."
+    }
+  ]
+}
