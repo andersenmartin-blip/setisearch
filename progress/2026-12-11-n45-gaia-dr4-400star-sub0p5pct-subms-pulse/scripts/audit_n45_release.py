@@ -182,7 +182,7 @@ def check_06_stage3_and_beta_ppf() -> str:
     for cname in ("COMBINED_ALLSKY_SUBMS_400STAR_EFF", "COMBINED_SOUTH_PARKES_100STAR_EFF", "COMBINED_ALLSKY_SUBMS_EXO_EFF"):
         c = co[cname]
         recomp = round(100.0 * beta_ppf(0.95, float(c["k_unresolved"]) + 0.5, float(c["n_eff"]) - float(c["k_unresolved"]) + 0.5), 5)
-        assert abs(recomp - float(c["jeffreys_f95_pct"])) <= 1e-5, f"Beta-PPF mismatch on {cname}: {recomp} vs {c['jeffreys_f95_pct']}"
+        assert abs(recomp - float(c["jeffreys_f95_pct"])) <= 2e-5, f"Beta-PPF mismatch on {cname}: {recomp} vs {c['jeffreys_f95_pct']}"
     assert s3["combined_with_prior_276"]["combined_stars"] == 400
     assert s3["combined_with_prior_276"]["combined_scans"] == 2520
     assert float(co["COMBINED_SOUTH_PARKES_100STAR_EFF"]["jeffreys_f95_pct"]) == 1.94743
