@@ -1,0 +1,153 @@
+{
+  "campaign": "SPOR_N46_HIP60559_HIP59406_SUBMS_P1_EXHAUSTIVE_RADIO_FORENSICS",
+  "mode": "production",
+  "completed_utc": "2026-12-11T07:44:55.325707+00:00",
+  "zero_forced_negatives": true,
+  "radio_only": true,
+  "bytes_streamed": 3699222674,
+  "gib_streamed": 3.4452,
+  "candidates_audited": [
+    "HIP60559",
+    "HIP59406"
+  ],
+  "resolved_proven_rfi_count": 2,
+  "remaining_unresolved_stars_400": [],
+  "external_contacts_400": 0,
+  "q6_calibration": {
+    "n_trials_total": 1000,
+    "n_signal_trials": 500,
+    "n_null_trials": 500,
+    "signal_recall_pct": 100.0,
+    "false_exclusion_pct": 0.0,
+    "null_fpr_pct": 0.0,
+    "template_star": "HIP25110",
+    "template_rfi_pct": 1.66
+  },
+  "verdicts": [
+    {
+      "star": "HIP60559",
+      "f0_hz": 11.176,
+      "q1_triggered": true,
+      "q1_off_ge7_count": 3,
+      "q2_triggered": false,
+      "q2_peak_freq_mhz": 1624.695,
+      "q2_peak_alloc": "IRIDIUM_GLOBALSTAR_TDMA_1610_1626",
+      "q2_rfi_excess_frac": 0.4156,
+      "q3_triggered": false,
+      "q3_dm0_z": 14.84,
+      "q3_max_hi_dm_z": 7.538,
+      "q3_clean_astro_z_dm0": 14.71,
+      "q4_triggered": true,
+      "q4_indep_nights_hit": 12,
+      "q4_indep_nights_total": 36,
+      "q4_same_session_hits": 4,
+      "q4_max_indep_peer_z": 14.285,
+      "pillars_triggered": "Q1+Q4",
+      "pillars_count": 2,
+      "q6_cal_ok": true,
+      "verdict": "PROVEN_RFI",
+      "unresolved_eti": 0
+    },
+    {
+      "star": "HIP59406",
+      "f0_hz": 7.247,
+      "q1_triggered": false,
+      "q1_off_ge7_count": 1,
+      "q2_triggered": false,
+      "q2_peak_freq_mhz": 1595.398,
+      "q2_peak_alloc": "GNSS_GPS_GLONASS_1559_1610",
+      "q2_rfi_excess_frac": 0.3196,
+      "q3_triggered": true,
+      "q3_dm0_z": 51.191,
+      "q3_max_hi_dm_z": 5.874,
+      "q3_clean_astro_z_dm0": 47.102,
+      "q4_triggered": true,
+      "q4_indep_nights_hit": 7,
+      "q4_indep_nights_total": 36,
+      "q4_same_session_hits": 1,
+      "q4_max_indep_peer_z": 52.34,
+      "pillars_triggered": "Q3+Q4",
+      "pillars_count": 2,
+      "q6_cal_ok": true,
+      "verdict": "PROVEN_RFI",
+      "unresolved_eti": 0
+    }
+  ],
+  "combined_400star_totals": {
+    "prior_276_stars": 276,
+    "n45_stars": 124,
+    "combined_stars": 400,
+    "combined_scans": 2520,
+    "combined_raw_pixels": 84557168640,
+    "combined_north_gbt_stars": 300,
+    "combined_south_parkes_stars": 100,
+    "combined_exoplanet_hosts": 161,
+    "combined_clean_rfi_le80_stars": 385
+  },
+  "cohorts": {
+    "COMBINED_ALLSKY_SUBMS_400STAR_EFF": {
+      "n_raw": 400,
+      "n_eff": 389.29,
+      "k_unresolved": 0,
+      "jeffreys_f95_pct": 0.49186,
+      "uniform_f95_pct": 0.76463,
+      "cohort": "COMBINED_ALLSKY_SUBMS_400STAR_EFF"
+    },
+    "COMBINED_ALLSKY_SUBMS_400STAR_RAW": {
+      "n_raw": 400,
+      "n_eff": 400.0,
+      "k_unresolved": 0,
+      "jeffreys_f95_pct": 0.47873,
+      "uniform_f95_pct": 0.74428,
+      "cohort": "COMBINED_ALLSKY_SUBMS_400STAR_RAW"
+    },
+    "COMBINED_NORTH_GBT_300STAR_EFF": {
+      "n_raw": 300,
+      "n_eff": 291.876,
+      "k_unresolved": 0,
+      "jeffreys_f95_pct": 0.65534,
+      "uniform_f95_pct": 1.01765,
+      "cohort": "COMBINED_NORTH_GBT_300STAR_EFF"
+    },
+    "COMBINED_SOUTH_PARKES_100STAR_EFF": {
+      "n_raw": 100,
+      "n_eff": 97.415,
+      "k_unresolved": 0,
+      "jeffreys_f95_pct": 1.94742,
+      "uniform_f95_pct": 2.99812,
+      "cohort": "COMBINED_SOUTH_PARKES_100STAR_EFF"
+    },
+    "COMBINED_ALLSKY_SUBMS_EXO_EFF": {
+      "n_raw": 161,
+      "n_eff": 156.747,
+      "k_unresolved": 0,
+      "jeffreys_f95_pct": 1.21596,
+      "uniform_f95_pct": 1.88116,
+      "cohort": "COMBINED_ALLSKY_SUBMS_EXO_EFF"
+    },
+    "COMBINED_CLEAN_RFI_LE80_EFF": {
+      "n_raw": 385,
+      "n_eff": 374.637,
+      "k_unresolved": 0,
+      "jeffreys_f95_pct": 0.51104,
+      "uniform_f95_pct": 0.79434,
+      "cohort": "COMBINED_CLEAN_RFI_LE80_EFF"
+    },
+    "N45_ALL_124_EFF": {
+      "n_raw": 124,
+      "n_eff": 120.125,
+      "k_unresolved": 0,
+      "jeffreys_f95_pct": 1.58295,
+      "uniform_f95_pct": 2.44292,
+      "cohort": "N45_ALL_124_EFF"
+    },
+    "P1_PERIODIC_BEACON_FFT_N45": {
+      "n_raw": 124,
+      "n_eff": 119.04,
+      "k_unresolved": 0,
+      "jeffreys_f95_pct": 1.59723,
+      "uniform_f95_pct": 2.46473,
+      "cohort": "P1_PERIODIC_BEACON_FFT_N45"
+    }
+  }
+}
