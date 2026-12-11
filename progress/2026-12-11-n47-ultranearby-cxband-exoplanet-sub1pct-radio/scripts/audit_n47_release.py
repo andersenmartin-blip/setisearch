@@ -125,7 +125,7 @@ def check_02_manifest_and_beams() -> str:
     assert log["exoplanet_hosts_count"] == 44 and log["ultra_nearby_count"] == 5
     assert log["min_beam_separation_arcsec"] >= 300.0
     assert log["min_sep_from_prior_600_arcsec"] >= 300.0
-    targets = man["targets"]
+    targets = man["cadences"]
     assert len(targets) == 100
     assert sum(1 for t in targets if t.get("is_exoplanet_host")) == 44
     assert sum(1 for t in targets if t.get("is_ultra_nearby")) == 5
