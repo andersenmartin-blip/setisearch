@@ -1,0 +1,169 @@
+{
+  "schema": "SPOR_N48_PROSPECTIVE_METHOD_LOCK_V1",
+  "campaign": "SPOR_N48_500STAR_100B_SUBMS_EXO_SUB1PCT_CX_RADIO_SETI",
+  "locked_utc": "2026-12-12T12:06:16.062863+00:00",
+  "sealed_utc": "2026-12-12T12:06:16.062863+00:00",
+  "zero_forced_negatives": true,
+  "radio_only": true,
+  "ram_only_streaming": true,
+  "prior_subms_stars_excluded": 400,
+  "manifest_stars": 100,
+  "manifest_scans": 600,
+  "raw_pixels_new": 20132659200,
+  "raw_pixels_cumulative_500star": 104689827840,
+  "band_counts": {
+    "PARKES_S": 8,
+    "GBT_C": 27,
+    "GBT_X": 36,
+    "GBT_S": 6,
+    "GBT_L": 23
+  },
+  "exoplanet_hosts_count": 80,
+  "cx_stars_count": 63,
+  "parkes_s_count": 8,
+  "min_beam_separation_arcsec": 2285.94,
+  "min_sep_from_prior_400_arcsec": 1834.7,
+  "detector": {
+    "architecture": "Unified 64-Subband Sub-ms P1-P4 + CLASSICAL_18S",
+    "n_time": 32768,
+    "n_chans_raw": 1024,
+    "downsample_f": 16,
+    "n_bands": 64,
+    "n_subbands": 8,
+    "p1_d_samples": [
+      0.0,
+      16.0,
+      48.0
+    ],
+    "p1_harmonics": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "p1_thresh_3of3": 6.0,
+    "p1_thresh_2of3": 7.0,
+    "p1_off_at_f_veto": 6.2,
+    "p1_on_off_ratio": 1.4,
+    "p2_boxcars_2x": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "p2_d_coarse": [
+      -384,
+      -256,
+      -128,
+      0,
+      128,
+      256,
+      384
+    ],
+    "p2_d_fine": [
+      -56,
+      -48,
+      -40,
+      -32,
+      -24,
+      -16,
+      -8,
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56
+    ],
+    "p2_min_abs_d": 16,
+    "p2_thresh_2of3": 6.8,
+    "p2_thresh_1of3": 8.4,
+    "p2_off_veto": 6.5,
+    "p2_on_off_ratio": 1.3,
+    "p3_t_widths": [
+      4,
+      16,
+      64
+    ],
+    "p3_f_widths": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "p3_thresh_2of3": 7.2,
+    "p3_thresh_single": 8.8,
+    "p3_off_veto": 6.6,
+    "p3_on_off_ratio": 1.3,
+    "p3_outband_max_ratio": 0.35,
+    "p4_n_slots": 64,
+    "p4_top_k": 12,
+    "p4_widths_2x": [
+      1,
+      2
+    ],
+    "p4_d_samples": [
+      -64.0,
+      -32.0,
+      -16.0,
+      16.0,
+      32.0,
+      64.0
+    ],
+    "p4_thresh_2of3": 6.5,
+    "p4_thresh_3of3": 5.6,
+    "p4_off_veto": 5.2,
+    "p4_min_active_slots": 5,
+    "p4_half_agree_min": 4,
+    "classical_thresh": 10.0,
+    "calibration_trials_total": 2000
+  },
+  "stage3_forensics": {
+    "s1_p1_off_ge7_min": 2,
+    "s1_off_max_thresh": 8.5,
+    "s1_on_off_min_ratio": 1.25,
+    "s2_raw_pk_z_min": 10.0,
+    "s2_frac_t_gt8_max": 0.05,
+    "s2_n_raw_ch_gt8_min": 4,
+    "s2_dm0_w1_min": 12.0,
+    "s3_dm0_w1_min": 25.0,
+    "s3_ratio_zdm_min": 1.8,
+    "s3_sym_min": 0.85,
+    "s3_off_dm0_min": 15.0,
+    "s3_zdm_raw_mean_max": -0.25,
+    "s3_zdm_min_sb_max": -5.0,
+    "s4_peer_sep_deg_min": 10.0,
+    "s4_peer_z_min": 7.0,
+    "s4_peer_count_min": 3
+  },
+  "locked_files": {
+    "stage0_script": {
+      "path": "/home/martin/SETI_Fortsaettelse_2026-11-14/analysis_workspace/work_n48_20261212_500star_100b_subms_exo_sub1pct_cx_radio/scripts/stage0_n48_build_manifest.py",
+      "bytes": 48712,
+      "sha256": "3a48880f8eb6971ca1bb9566f505d6f67ff1d52f7024cf8c204edb4affb326d9"
+    },
+    "analyzer_script": {
+      "path": "/home/martin/SETI_Fortsaettelse_2026-11-14/analysis_workspace/work_n48_20261212_500star_100b_subms_exo_sub1pct_cx_radio/scripts/n48_subms_info_pulse_analyzer.py",
+      "bytes": 66163,
+      "sha256": "21e1ff04604b871a7a48c6524aed056fde311187c0ffd5130a0ddcf303ebe068"
+    },
+    "stage3_script": {
+      "path": "/home/martin/SETI_Fortsaettelse_2026-11-14/analysis_workspace/work_n48_20261212_500star_100b_subms_exo_sub1pct_cx_radio/scripts/stage3_n48_forensic_vetting.py",
+      "bytes": 23231,
+      "sha256": "a04439dba65efd79a5646b0e84ca1d4a5c5d4a285da5f978e8dd33fb23205506"
+    },
+    "manifest": {
+      "path": "/home/martin/SETI_Fortsaettelse_2026-11-14/inputs_n48_20261212/n48_100star_500subms_exo_cx_manifest.json",
+      "bytes": 503725,
+      "sha256": "bb4aa9f13739a7ea8d62a81816f1c2041a7877281dcdbb7bc00f4786adc97d99"
+    }
+  },
+  "transport_hotfix_amendment": {
+    "original_locked_utc": "2026-12-12T07:42:40.310105+00:00",
+    "original_analyzer_sha256": "7784c6caced21414ee0ce76455bceef2f6065773330de627b57c496c5b1d9197",
+    "reason": "Pure HTTP block-cache transport fix (FIFO-96 -> LRU-1024, block_sz=524288) to eliminate HDF5 B-tree root eviction on TIC267574918 (chunks=(1,1,512)); zero changes to manifest, detector math, thresholds, or Stage 3 forensics."
+  }
+}

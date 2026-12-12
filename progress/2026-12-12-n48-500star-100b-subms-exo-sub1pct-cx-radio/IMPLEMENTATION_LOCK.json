@@ -1,0 +1,34 @@
+{
+  "schema": "SPOR_N48_PROSPECTIVE_IMPLEMENTATION_LOCK_V1",
+  "campaign": "SPOR_N48_500STAR_100B_SUBMS_EXO_SUB1PCT_CX_RADIO_SETI",
+  "locked_utc": "2026-12-12T12:06:16.062863+00:00",
+  "sealed_utc": "2026-12-12T12:06:16.062863+00:00",
+  "zero_forced_negatives": true,
+  "locked_files": {
+    "stage0_script": {
+      "path": "/home/martin/SETI_Fortsaettelse_2026-11-14/analysis_workspace/work_n48_20261212_500star_100b_subms_exo_sub1pct_cx_radio/scripts/stage0_n48_build_manifest.py",
+      "bytes": 48712,
+      "sha256": "3a48880f8eb6971ca1bb9566f505d6f67ff1d52f7024cf8c204edb4affb326d9"
+    },
+    "analyzer_script": {
+      "path": "/home/martin/SETI_Fortsaettelse_2026-11-14/analysis_workspace/work_n48_20261212_500star_100b_subms_exo_sub1pct_cx_radio/scripts/n48_subms_info_pulse_analyzer.py",
+      "bytes": 66163,
+      "sha256": "21e1ff04604b871a7a48c6524aed056fde311187c0ffd5130a0ddcf303ebe068"
+    },
+    "stage3_script": {
+      "path": "/home/martin/SETI_Fortsaettelse_2026-11-14/analysis_workspace/work_n48_20261212_500star_100b_subms_exo_sub1pct_cx_radio/scripts/stage3_n48_forensic_vetting.py",
+      "bytes": 23231,
+      "sha256": "a04439dba65efd79a5646b0e84ca1d4a5c5d4a285da5f978e8dd33fb23205506"
+    },
+    "manifest": {
+      "path": "/home/martin/SETI_Fortsaettelse_2026-11-14/inputs_n48_20261212/n48_100star_500subms_exo_cx_manifest.json",
+      "bytes": 503725,
+      "sha256": "bb4aa9f13739a7ea8d62a81816f1c2041a7877281dcdbb7bc00f4786adc97d99"
+    }
+  },
+  "transport_hotfix_amendment": {
+    "original_locked_utc": "2026-12-12T07:42:40.310105+00:00",
+    "original_analyzer_sha256": "7784c6caced21414ee0ce76455bceef2f6065773330de627b57c496c5b1d9197",
+    "reason": "Pure HTTP block-cache transport fix (FIFO-96 -> LRU-1024, block_sz=524288) to eliminate HDF5 B-tree root eviction on TIC267574918 (chunks=(1,1,512)); zero changes to manifest, detector math, thresholds, or Stage 3 forensics."
+  }
+}
