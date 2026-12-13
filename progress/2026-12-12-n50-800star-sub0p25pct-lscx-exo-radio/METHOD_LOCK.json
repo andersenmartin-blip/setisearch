@@ -1,0 +1,85 @@
+{
+  "schema": "SPOR_N50_PROSPECTIVE_METHOD_LOCK_V1",
+  "campaign": "SPOR_N50_800STAR_SUB0P25PCT_LSCX_EXO_RADIO_SETI",
+  "locked_utc": "2026-12-12T20:32:31.641275+00:00",
+  "sealed_utc": "2026-12-12T20:32:31.641275+00:00",
+  "zero_forced_negatives": true,
+  "radio_only": true,
+  "ram_only_streaming": true,
+  "prior_fine_stars_excluded": 700,
+  "manifest_stars": 100,
+  "manifest_scans": 600,
+  "manifest_blocks": 12800,
+  "band_counts": {
+    "GBT_C": 54,
+    "GBT_X": 44,
+    "GBT_S": 1,
+    "GBT_L": 1
+  },
+  "cohort_counts": {
+    "COHORT_A_CROSSREGIME_EXO_CX": 9,
+    "COHORT_B_EXOPLANET_HOST": 35,
+    "COHORT_A_CROSSREGIME_EXO": 2,
+    "COHORT_C_CXBAND_EXPANSION": 54
+  },
+  "exoplanet_hosts_count": 46,
+  "crossregime_subms_count": 14,
+  "min_beam_separation_arcsec": 1989.91,
+  "min_sep_from_prior_700_arcsec": 360.73,
+  "detector": {
+    "g1_widths": [
+      1,
+      4,
+      16,
+      64,
+      128
+    ],
+    "g2_width": 3,
+    "thresh_all3": 10.0,
+    "thresh_2of3": 14.0,
+    "off_veto": 5.0,
+    "g2_off_veto": 5.5,
+    "g3_comb_on_thresh": 14.0,
+    "g3_comb_off_max": 10.0,
+    "g3_comb_ratio": 2.0,
+    "g4_mod_contrast_min": 2.8,
+    "g4_on_2nd_thresh": 6.8,
+    "g4_on_min3_thresh": 4.5,
+    "g4_off_veto": 6.0,
+    "classical_thresh": 10.0,
+    "calibration_trials_total": 2000
+  },
+  "stage3_forensics": {
+    "r1_fixed_off_thresh": 7.5,
+    "f1_off_spec_thresh": 7.0,
+    "f1_off_top4_thresh": 8.5,
+    "f1_off_pix_thresh": 8.5,
+    "k1_corr_min": 0.4,
+    "k1_sideband_sigma": 5.0,
+    "k1_sideband_min_count": 2,
+    "f2_peer_7sig": 7.0,
+    "f2_peer_10sig": 10.0
+  },
+  "locked_files": {
+    "stage0_script": {
+      "path": "/home/martin/SETI_Fortsaettelse_2026-11-14/analysis_workspace/work_n50_20261212_800star_sub0p25pct_lscx_exo_radio/scripts/stage0_n50_build_manifest.py",
+      "bytes": 85445,
+      "sha256": "de59e7c8dadc0f1d5c06709037681874bcdf05e98d719c9d42ba699297a8e1f6"
+    },
+    "analyzer_script": {
+      "path": "/home/martin/SETI_Fortsaettelse_2026-11-14/analysis_workspace/work_n50_20261212_800star_sub0p25pct_lscx_exo_radio/scripts/n50_800star_lscx_exo_analyzer.py",
+      "bytes": 59622,
+      "sha256": "f630928a923452357b8bc006366bcefc301846f98deabe3d20c3f05887c9ed6b"
+    },
+    "stage3_script": {
+      "path": "/home/martin/SETI_Fortsaettelse_2026-11-14/analysis_workspace/work_n50_20261212_800star_sub0p25pct_lscx_exo_radio/scripts/stage3_n50_forensic_vetting.py",
+      "bytes": 40004,
+      "sha256": "da7d30b299906af5cff7dc9014e99b5f3ae19173b9c248fac38e3804c7c0d459"
+    },
+    "manifest": {
+      "path": "/home/martin/SETI_Fortsaettelse_2026-11-14/inputs_n50_20261212/n50_100star_800lscx_exo_manifest.json",
+      "bytes": 797500,
+      "sha256": "6e5e653dce6ed2695d0a0e85bb9d62edf1ce60530d7cba867572eb63abd11562"
+    }
+  }
+}
