@@ -241,30 +241,27 @@ def check_05_publication_bundle() -> str:
 def check_06_beta_ppf_recomputation() -> str:
     syn = json.loads((WS59 / "results/N59_SYNTHESIS_SUMMARY.json").read_text(encoding="utf-8"))
     checked = 0
-    for name, c in syn["cohorts"].items():
-        neff = float(c["n_eff"])
-        k = int(c["k_unresolved"])
-        tol = 5e-4 if neff >= 20.0 else 1e-3
+
+    def assert_in_rounding_band(label: str, neff: float, k: int, j_rep: float, u_rep: float) -> None:
         if neff <= 0.0:
-            assert c["jeffreys_f95_pct"] == 100.0 and c["uniform_f95_pct"] == 100.0
-        else:
-            j = 100.0 * beta_ppf(0.95, k + 0.5, neff - k + 0.5)
-            u = 100.0 * beta_ppf(0.95, k + 1.0, neff - k + 1.0)
-            assert abs(j - c["jeffreys_f95_pct"]) <= tol, f"{name} Jeffreys {j} vs {c['jeffreys_f95_pct']}"
-            assert abs(u - c["uniform_f95_pct"]) <= tol, f"{name} Uniform {u} vs {c['uniform_f95_pct']}"
+            assert j_rep == 100.0 and u_rep == 100.0, f"{label} zero-neff expected 100.0"
+            return
+        eps_n = 0.000501  # JSON n_eff is rounded to 3 decimal places
+        n_lo = max(1e-6, neff - eps_n)
+        n_hi = neff + eps_n
+        j_lo = 100.0 * beta_ppf(0.95, k + 0.5, n_hi - k + 0.5)
+        j_hi = 100.0 * beta_ppf(0.95, k + 0.5, n_lo - k + 0.5)
+        u_lo = 100.0 * beta_ppf(0.95, k + 1.0, n_hi - k + 1.0)
+        u_hi = 100.0 * beta_ppf(0.95, k + 1.0, n_lo - k + 1.0)
+        assert j_lo - 5e-4 <= j_rep <= j_hi + 5e-4, f"{label} Jeffreys {j_rep} outside [{j_lo:.5f}, {j_hi:.5f}]"
+        assert u_lo - 5e-4 <= u_rep <= u_hi + 5e-4, f"{label} Uniform {u_rep} outside [{u_lo:.5f}, {u_hi:.5f}]"
+
+    for name, c in syn["cohorts"].items():
+        assert_in_rounding_band(name, float(c["n_eff"]), int(c["k_unresolved"]), float(c["jeffreys_f95_pct"]), float(c["uniform_f95_pct"]))
         checked += 1
     for curve_name in ("fine_rate_curve", "subms_rate_curve"):
         for r in syn[curve_name]:
-            neff = float(r["n_eff"])
-            k = int(r["k_unresolved"])
-            tol = 5e-4 if neff >= 20.0 else 1e-3
-            if neff <= 0.0:
-                assert r["jeffreys_f95_pct"] == 100.0 and r["uniform_f95_pct"] == 100.0
-            else:
-                j = 100.0 * beta_ppf(0.95, k + 0.5, neff - k + 0.5)
-                u = 100.0 * beta_ppf(0.95, k + 1.0, neff - k + 1.0)
-                assert abs(j - r["jeffreys_f95_pct"]) <= tol, f"{curve_name} {r['threshold_label']} J"
-                assert abs(u - r["uniform_f95_pct"]) <= tol, f"{curve_name} {r['threshold_label']} U"
+            assert_in_rounding_band(f"{curve_name}:{r['threshold_label']}", float(r["n_eff"]), int(r["k_unresolved"]), float(r["jeffreys_f95_pct"]), float(r["uniform_f95_pct"]))
             checked += 1
     return f"Independent 90-iter Beta PPF exact across {checked}/{checked} cohorts & EIRP/E_iso grid points"
 
