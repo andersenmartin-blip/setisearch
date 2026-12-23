@@ -133,12 +133,12 @@ def check_02_lineage_manifest() -> str:
     mp = INP59 / "n59_dual_regime_lineage_manifest.json"
     man = json.loads(mp.read_text(encoding="utf-8"))
     s0 = json.loads((INP59 / "stage0_n59_log.json").read_text(encoding="utf-8"))
-    assert man.get("errors", []) == [] or len(man.get("errors", [])) == 0
+    assert man.get("missing_count", -1) == 0
     assert s0.get("errors", 0) == 0
 
     fine_c = man.get("fine_surveys", [])
     subms_c = man.get("subms_surveys", [])
-    for_c = man.get("forensic_campaigns", [])
+    for_c = man.get("deep_forensics", [])
     assert len(fine_c) == 16 and len(subms_c) == 13 and len(for_c) == 8
     total_c = len(fine_c) + len(subms_c) + len(for_c)
     assert total_c == 37
