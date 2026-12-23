@@ -1,0 +1,232 @@
+\documentclass[twocolumn,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{xcolor}
+
+\title{\textbf{A Symmetric $1{,}000 + 1{,}000$ Star Dual-Regime Radio Technosignature Survey Across 1.1--11.1 GHz (N11A--N58): Fine-Channel and Sub-Millisecond Blind-Spot Searches}}
+
+\author{Martin Andersen\\
+University of Copenhagen (Independent Archival SETI Program)\\
+\texttt{Spor N59 Synthesis Package --- 2026 December 23}}
+
+\date{2026 December 23}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present the unified synthesis and publication release (\textbf{Spor N59}) of 37 prospectively blind-locked, 100\% radio-only archival technosignature campaigns (\texttt{N11A}--\texttt{N58}) executed on public Breakthrough Listen Open Data Archive observations from the Green Bank Telescope (GBT; L, S, C, and X bands) and Parkes/Murriyang Observatory (S band). Rather than restricting attention to classical narrowband drifting continuous-wave (CW) carriers, this program pairs two symmetric, beam-independent $1{,}000$-star surveys targeting orthogonal blind spots of standard pipelines: (i) a \textbf{fine-channel regime} ($\Delta\nu \approx 2.794\,$Hz; 16 surveys, \texttt{N11A}--\texttt{N54}, plus 4 deep-forensic campaigns) spanning 1,000 unique stars, 1,020 cadences, 6,120 scans, 124,032 clean blocks, and 5,683.81\,MHz of radio-quiet bandwidth sensitive to plasma-broadened pulses, curved drifts, fine frequency combs, and OOK-modulated packets (\texttt{G1}--\texttt{G4}); and (ii) a \textbf{sub-millisecond regime} ($\Delta t = 349.525\,\mu$s, 375\,MHz instantaneous bandwidth; 13 surveys, \texttt{N23}--\texttt{N57}, plus 4 deep-forensic campaigns) spanning 1,000 unique stars, 1,020 cadences, 6,120 scans, and 205,353,123,840 raw spectrogram pixels sensitive to broadband FFT tones, dispersed/anti-dispersed bursts, digital packets, and aperiodic PPM trains (\texttt{P1}--\texttt{P4}). Across 2,040 cadences (12,240 scans), 158 Stage~2 triggers (81 fine-channel, 77 sub-ms) underwent deterministic multi-pillar forensic resolution with zero forced negatives (\texttt{zero\_forced\_negatives: true}), yielding $k = 0$ unresolved technosignature candidates (\texttt{external\_contacts = 0}). Deduplication by identifier and $60''$ celestial cross-matching identifies 1,307 unique stars (1,171 north/GBT, 136 south/Parkes, 588 confirmed exoplanet hosts) and a strict dual-regime intersection of 693 stars (692 exact name matches plus 1 coordinate match, \texttt{TIC332064670 = HIP43587} at $0.87''$). End-to-end injection-recovery calibration (56,600 trials total) establishes completeness-weighted mean recalls of 95.236\% (fine-channel) and 97.288\% (sub-ms) at 0.00\% null false-positive rate. Using exact Beta-binomial Jeffreys priors ($\mathrm{Beta}(0.5, N_{\mathrm{eff}}+0.5)$), we derive 95\% credible transmitter-rate upper limits of $f_{95} = 0.19901\%$ (fine-channel; 0.19184\% raw; median $\mathrm{EIRP} = 458.55$\,GW), $f_{95} = 0.19746\%$ (sub-ms; 0.19184\% raw; median $E_{\mathrm{iso}} = 2751.75$\,TJ), $f_{95} = 0.28701\%$ (dual-regime intersection), and $f_{95} = 0.15171\%$ (0.14682\% raw) across all 1,307 deduplicated stars. Every single GBT receiver band (L, S, C, X) achieves $f_{95} < 1.00\%$ independently in both regimes. Five machine-readable catalogs (\texttt{table1}--\texttt{table5}) are released in CSV, FITS, and VizieR MRT formats with SHA-256 manifests and pure-stdlib verification.
+\end{abstract}
+
+\section{Introduction}
+Classical radio technosignature surveys—including \citet{enriquez2017}, \citet{price2020}, \citet{margot2021}, and \citet{ma2023}—have primarily searched for narrowband, linearly drifting continuous-wave (CW) signals occupying a single frequency bin per integration time step. While exceptionally powerful for narrowband beacons, single-bin de-Doppler pipelines are nearly blind to broader, time-structured, or information-bearing waveforms: plasma-broadened pulses from interstellar scintillation or scattering \citep{gajjar2021}, nonlinear (parabolic/orbital) frequency drifts, multi-tooth fine frequency combs, on--off keying (OOK) packets, sub-millisecond dispersed or anti-dispersed bursts, and aperiodic pulse-position-modulated (PPM) sequences.
+
+Spor N59 synthesizes 37 completed, prospectively blind-locked radio-SETI campaigns (\texttt{N11A}--\texttt{N58}) that systematically closed these blind spots across the 1.1--11.1\,GHz radio spectrum using exclusively public Breakthrough Listen HDF5 filterbank data streamed directly into RAM via HTTP/HTTPS byte-range requests. No optical, infrared, X-ray, gamma-ray, or neutrino data are mixed into this synthesis; it stands as a self-contained, 100\% radio-only benchmark achieving exact symmetry between $1{,}000$ fine-channel stars and $1{,}000$ sub-millisecond stars, both independently reaching $k = 0$ unresolved candidates and $f_{95} < 0.20\%$ (Jeffreys effective).
+
+\section{Survey Architecture and Observations}
+All observations derive from ABACAD 6-scan position-switched cadences obtained with the Robert C.\ Byrd Green Bank Telescope (GBT; L: 1.1--1.9\,GHz, S: 1.8--2.8\,GHz, C: 4.0--8.0\,GHz, X: 7.8--11.2\,GHz) and the Parkes/Murriyang 64\,m telescope (S: 2.6--3.4\,GHz). Candidate lists were selected to maintain strict radio-beam independence across both surveys, while retaining overlap \emph{between} the fine-channel and sub-ms regimes to establish dual-regime coverage.
+
+\subsection{Fine-Channel Regime (N11A--N54 \& Forensics N40/N41/N43/N44)}
+Sixteen survey campaigns (\texttt{N11A, N13, N22, N25, N26, N28, N30, N31, N34, N36, N39, N42, N47, N50, N53, N54}) analyzed high-frequency-resolution filterbank products (\texttt{.0000.h5} / \texttt{\_fine.h5}, $\Delta\nu \approx 2.794\,$Hz) in radio-quiet protected windows (HI 1420, OH 1666, DSN 2295, RAS 2695, $2\times\nu_{\mathrm{HI}}$ 2841, CH 3264, plus C- and X-band protected sub-bands). Across 1,000 unique stars (1,020 cadences, 6,120 scans), we processed 124,032 clean spectral blocks totaling 5,683.81\,MHz of clean bandwidth. Band counts are GBT\_L: 226, GBT\_S: 251, GBT\_C: 218, GBT\_X: 194, and PARKES\_S: 111. Four dedicated forensic campaigns (\texttt{N40, N41, N43, N44}) resolved persistent L/S-band anomalies, including the historic \texttt{HIP44722} window.
+
+\subsection{Sub-Millisecond Regime (N23--N57 \& Forensics N46/N49/N52/N58)}
+Thirteen survey campaigns (\texttt{N23, N27, N29, N32, N33, N35, N37, N45, N48, N51, N55, N56, N57}) analyzed mid-time-resolution filterbank products (\texttt{.0001.h5} / \texttt{\_time.h5}, $\Delta t = 349.525\,\mu$s, 375.0\,MHz instantaneous bandwidth per target) totaling 205,353,123,840 raw spectrogram pixels across 1,000 unique stars (1,020 cadences, 6,120 scans). Band counts are GBT\_L: 231, GBT\_S: 207, GBT\_C: 215, GBT\_X: 239, and PARKES\_S: 108. Four deep-forensic campaigns (\texttt{N46, N49, N52, N58}) resolved every surviving sub-ms candidate down to full \texttt{.0002.h5} fine-frequency verification and multi-pillar terrestrial RFI diagnostics.
+
+\subsection{Cross-Regime Deduplication and Union}
+Combining the two $1{,}000$-star catalogs yields 692 exact canonical identifier matches plus 1 cross-catalog astrometric match within $60''$ (\texttt{TIC332064670 = HIP43587}, separation $0.87''$), giving a strict \textbf{dual-regime intersection of 693 stars} (331 confirmed exoplanet hosts) and a \textbf{deduplicated all-sky union of 1,307 unique stars} (307 fine-only, 307 sub-ms-only, 588 exoplanet hosts, 1,171 north/GBT, 136 south/Parkes).
+
+\section{Detection Algorithms, Blind-Spot Calibration, and Deep Forensics}
+\subsection{Fine-Channel Blind-Spot v3 (\texttt{G1}--\texttt{G4})}
+The fine-channel pipeline evaluates four orthogonal detection channels per ABACAD cadence block: (\texttt{G1}) plasma-broadened pulses across 10--350\,Hz Doppler-smeared profiles; (\texttt{G2}) curved/parabolic orbital frequency drifts; (\texttt{G3}) multi-tooth fine frequency combs; and (\texttt{G4}) OOK/packet-modulated pulsed carriers. Across 30,600 real-sky injection-recovery trials, the weighted mean recall is 95.236\% (with individual post-\texttt{N11A} campaigns achieving 94.25--97.75\%, compared with $\approx 0.00\%$ for a classical 1-bin linear baseline) at 0.00\% null false-positive rate.
+
+\subsection{Sub-Millisecond Four-Channel Pipeline (\texttt{P1}--\texttt{P4})}
+The sub-ms pipeline searches every 375\,MHz window using four matched channels: (\texttt{P1}) narrow-pulse periodic FFT trains; (\texttt{P2}) coherently dedispersed and anti-dispersed (negative-DM) bursts; (\texttt{P3}) short digital packet envelopes; and (\texttt{P4}) aperiodic PPM pulse trains. Across 26,000 real-sky injection-recovery trials, the weighted mean recall is 97.288\% (range 96.25--98.38\%) at 0.00\% null false-positive rate and 0.00\% classical 18\,s baseline recovery.
+
+\subsection{Multi-Pillar Deep Radio Forensics (\texttt{R1}--\texttt{R6})}
+Under the strict \texttt{zero\_forced\_negatives: true} protocol, any Stage~2 trigger not objectively refuted by standard Stage~3 OFF-scan, zero-DM, or peer-veto checks is retained as \texttt{UNRESOLVED\_ETI\_CANDIDATE} until dedicated forensic follow-up executes. Across all 37 campaigns, 158/158 Stage~2 triggers (81 fine + 77 sub-ms) were conclusively resolved via multi-pillar radio evidence—culminating in \textbf{Spor N58}, whose six-pillar suite (\texttt{R1}--\texttt{R6}; 60 time windows, 40 GBT\_L peers, 12 full \texttt{.0002.h5} scans, 1,000 real-sky calibration trials achieving 87.40\% ETI recall, 0.00\% false exclusion, 96.00\% RFI rejection, and 0.00\% null FPR) proved both surviving \texttt{N57} candidates (\texttt{TIC199444169 / TOI-1410}: \texttt{R4+R5}, \texttt{.0002.h5} OFF/exOFF $= 383.102\sigma$ vs.\ ON $= 234.3\sigma$, PCS raw\_off $= 8.036\sigma$; \texttt{TIC441738827 / TOI-2084}: \texttt{R2+R5}, ON DM0 $= 122.921\sigma$, OFF DM0 $= 12.408\sigma$, RFI $= 89.72\%$, PCS raw\_off $= 7.325\sigma$) to be terrestrial PCS-band interference, unlocking $k = 0$ symmetrically across both 1,000-star regimes.
+
+\section{Bayesian Transmitter-Rate Constraints and Sensitivity}
+For any cohort of $N$ unique stars with completeness-weighted effective sample size $N_{\mathrm{eff}} = \sum_{i=1}^{N} \bar{C}_i$ and $k$ unresolved candidates, the posterior over the transmitter occurrence fraction $f_{\mathrm{tx}}$ under a $\mathrm{Beta}(a,b)$ prior is $\mathrm{Beta}(k+a,\, N_{\mathrm{eff}}-k+b)$. We report exact one-sided 95\% credible upper limits $f_{95}$ for both the non-informative Jeffreys prior ($a = b = 0.5$) and the flat Uniform prior ($a = b = 1.0$).
+
+Minimum detectable isotropic equivalent radiated power (EIRP) in the fine-channel survey spans 2.807\,GW to above $10^4$\,GW (median 458.548\,GW, 90th percentile 9,932.362\,GW). Minimum detectable isotropic single-pulse energy $E_{\mathrm{iso}}$ in the sub-ms survey spans 8.702\,TJ to above $10^5$\,TJ (median 2,751.751\,TJ, 90th percentile 124,097.787\,TJ).
+
+\begin{table*}[t]
+\centering
+\caption{Bayesian 95\% Credible Transmitter-Rate Upper Limits ($k = 0$) Across Primary Spor N59 Cohorts (Excerpt of Table~5)}
+\label{tab:cohorts}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Cohort & $N_{\mathrm{raw}}$ & $N_{\mathrm{eff}}$ & $k$ & Jeffreys $f_{95}$ & Uniform $f_{95}$ \\
+\midrule
+Union All-Sky Unique (Raw) & 1,307 & 1307.00 & 0 & 0.14682\% & 0.22877\% \\
+Union All-Sky Unique (Eff.) & 1,307 & 1264.81 & 0 & 0.15171\% & 0.23639\% \\
+Fine-Channel 1,000 (Raw) & 1,000 & 1000.00 & 0 & 0.19184\% & 0.29883\% \\
+Fine-Channel 1,000 (Eff.) & 1,000 & 963.93 & 0 & 0.19901\% & 0.30998\% \\
+Sub-Millisecond 1,000 (Raw) & 1,000 & 1000.00 & 0 & 0.19184\% & 0.29883\% \\
+Sub-Millisecond 1,000 (Eff.) & 1,000 & 971.51 & 0 & 0.19746\% & 0.30757\% \\
+Dual-Regime Intersection (Eff.) & 693 & 668.01 & 0 & 0.28701\% & 0.44679\% \\
+Union Exoplanet Hosts (Eff.) & 588 & 569.02 & 0 & 0.33683\% & 0.52417\% \\
+Dual-Regime Exoplanet Hosts (Eff.) & 331 & 319.06 & 0 & 0.59972\% & 0.93162\% \\
+Fine-Channel Exoplanet Hosts & 340 & 329.90 & 0 & 0.58008\% & 0.90123\% \\
+Sub-ms Exoplanet Hosts & 576 & 559.06 & 0 & 0.34282\% & 0.53346\% \\
+Fine-Channel GBT C+X & 432 & 419.98 & 0 & 0.45602\% & 0.70908\% \\
+Sub-ms GBT C+X & 454 & 441.77 & 0 & 0.43359\% & 0.67430\% \\
+Fine-Channel GBT L-band & 226 & 212.96 & 0 & 0.89681\% & 1.39037\% \\
+Fine-Channel GBT S-band & 362 & 350.39 & 0 & 0.54628\% & 0.84892\% \\
+Fine-Channel GBT C-band & 218 & 211.84 & 0 & 0.90153\% & 1.39764\% \\
+Fine-Channel GBT X-band & 214 & 208.14 & 0 & 0.91747\% & 1.42220\% \\
+Sub-ms GBT L-band & 231 & 223.90 & 0 & 0.85323\% & 1.32320\% \\
+Sub-ms GBT S-band & 207 & 200.65 & 0 & 0.95151\% & 1.47464\% \\
+Sub-ms GBT C-band & 215 & 209.19 & 0 & 0.91288\% & 1.41513\% \\
+Sub-ms GBT X-band & 259 & 252.15 & 0 & 0.75809\% & 1.17639\% \\
+Fine-Channel North (GBT) & 889 & 856.39 & 0 & 0.22396\% & 0.34879\% \\
+Sub-ms North (GBT) & 892 & 866.32 & 0 & 0.22140\% & 0.34480\% \\
+Fine-Channel South (Parkes) & 111 & 107.54 & 0 & 1.76612\% & 2.72229\% \\
+Sub-ms South (Parkes) & 108 & 105.19 & 0 & 1.80513\% & 2.78168\% \\
+Sub-ms Clean RFI $\leq 80\%$ & 903 & 877.74 & 0 & 0.21852\% & 0.34033\% \\
+Union $\leq 10$ pc & 132 & 127.74 & 0 & 1.48949\% & 2.30011\% \\
+Union $\leq 25$ pc & 660 & 638.70 & 0 & 0.30016\% & 0.46721\% \\
+Union $\leq 50$ pc & 945 & 914.50 & 0 & 0.20975\% & 0.32669\% \\
+Union $\leq 100$ pc & 1,081 & 1046.11 & 0 & 0.18340\% & 0.28569\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Comparison with Published Radio-SETI Benchmarks}
+\label{tab:literature}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Survey & $N_{\mathrm{stars}}$ & $f_{95}$ & Ref.\ EIRP (W) & Signal Regime \\
+\midrule
+Enriquez et al. (2017) & 692 & 0.27000\% & 1.00e+13 & Narrowband CW (L) \\
+Price et al. (2020) & 1,327 & 0.14000\% & 1.00e+13 & Narrowband CW (L/S) \\
+Margot et al. (2021) & 31 & 6.00000\% & 2.20e+12 & Narrowband CW (L) \\
+Gajjar et al. (2021) & 117 & 1.60000\% & 1.00e+14 & Time-domain / GC \\
+Ma et al. (2023) & 820 & 0.23000\% & 1.00e+13 & ML Narrowband (L) \\
+This Work: Fine-ch (N11A-N54) & 1,000 & 0.19901\% & 4.59e+11 & Info-bearing G1-G4 (L/S/C/X) \\
+This Work: Sub-ms (N23-N58) & 1,000 & 0.19746\% & 2.75e+15 & Sub-ms P1-P4 (349.5 us) \\
+This Work: Union (N11A-N58) & 1,307 & 0.15171\% & 4.59e+11 & Dual-Regime Union (k=0) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig01_n59_allsky_dual_regime_1000x1000_map.png}
+\caption[All-sky Dual-Regime 1,000 + 1,000 target distribution]{All-sky Mollweide equatorial projection of the 1,307 unique stars surveyed across Spor N11A--N58. Dual-regime stars observed at both fine-channel (2.794 Hz) and sub-millisecond (349.5 $\mu$s) resolution (N = 693) are shown alongside fine-channel-only (N = 307) and sub-ms-only (N = 307) stars, spanning Green Bank Telescope (GBT, northern/equatorial) and Parkes/Murriyang (southern) pointings.}
+\label{fig:n59_01}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig02_n59_campaign_growth_and_k0_trajectory.png}
+\caption[Campaign growth and Bayesian f\_95 trajectory]{Cumulative sample growth across 16 fine-channel surveys (N11A--N54, reaching 1,000 unique stars) and 13 sub-millisecond surveys (N23--N57, reaching 1,000 unique stars), paired with the corresponding evolution of the 95\% credible Bayesian Jeffreys transmitter-rate upper limit f\_95 down to 0.19901\% (Fine), 0.19746\% (Sub-ms), and 0.15171\% (Union, N = 1,307) at k = 0 unresolved candidates.}
+\label{fig:n59_02}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig03_n59_blindspot_benchmark_and_forensic_ledger.png}
+\caption[Blind-spot injection benchmarks and forensic ledger]{End-to-end signal-recovery completeness across all 37 campaigns from 56,600 injection-recovery trials (30,600 fine-channel at 95.236\% weighted mean recall; 26,000 sub-ms at 97.288\% weighted mean recall) contrasted with 0.00\% null false-positive rate and the classical 1-bin baseline, alongside the forensic resolution ledger closing 158/158 Stage 2 triggers (81 fine + 77 sub-ms) to k = 0.}
+\label{fig:n59_03}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig04_n59_eirp_and_pulse_energy_rate_limits.png}
+\caption[EIRP and pulse-energy transmitter-rate constraints]{Bayesian 95\% Jeffreys and Uniform transmitter-rate upper limits as a function of minimum detectable isotropic narrowband/information-bearing EIRP (fine-channel, median 458.5 GW, minimum 2.81 GW) and isotropic single-pulse energy E\_iso (sub-ms, median 2.75 $\times$ 10^15 J, minimum 8.70 TJ), compared against published radio-SETI benchmarks (Enriquez et al. 2017; Price et al. 2020; Margot et al. 2021; Gajjar et al. 2021; Ma et al. 2023).}
+\label{fig:n59_04}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig05_n59_four_band_and_exoplanet_symmetry.png}
+\caption[Four-band GBT and exoplanet-host symmetry]{Cohort-level symmetry between the fine-channel (1,000 stars, N11A--N54) and sub-millisecond (1,000 stars, N23--N58) surveys across all four GBT receiver bands (L, S, C, X — all eight single-band f\_95 limits strictly below 1.00\%!), Parkes South, C+X combined cohorts, and confirmed exoplanet hosts (340 fine at 0.58008\%, 576 sub-ms at 0.34282\%, 588 union at 0.33683\%).}
+\label{fig:n59_05}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig06_n59_distance_shell_and_dual_regime_venn.png}
+\caption[Dual-regime overlap and distance-shell constraints]{Overlap geometry between the fine-channel and sub-ms 1,000-star surveys (692 exact name matches + 1 coordinate match, TIC332064670 = HIP43587 at 0.87$''$, yielding 693 dual-regime stars and 1,307 deduplicated unique stars) and cumulative distance-shell Jeffreys 95\% upper limits from $\leq$10 pc (132 union stars, 1.48949\%) through $\leq$25 pc (660 stars, 0.30016\%), $\leq$50 pc (945 stars, 0.20975\%), and $\leq$100 pc (1,081 stars, 0.18340\%).}
+\label{fig:n59_06}
+\end{figure*}
+
+\section{Discussion and Literature Context}
+At the $1{,}307$-star union level, our Jeffreys 95\% upper limit ($f_{95} = 0.15171\%$ effective; 0.14682\% raw) is competitive with the largest classical narrowband surveys (\citet{price2020}, $1{,}327$ stars, $f_{95} \approx 0.14\%$) while targeting fundamentally distinct non-CW, time-structured, plasma-broadened, and sub-millisecond signal morphologies with $\sim 20\times$ lower median fine-channel EIRP threshold ($\sim 4.59 \times 10^{11}$\,W vs.\ $10^{13}$\,W). Moreover, all eight single-band GBT cohorts (L, S, C, and X in both regimes) independently reach $f_{95} < 1.00\%$, eliminating receiver-band blind spots as an explanation for the non-detection. The southern Parkes/Murriyang hemisphere remains the primary statistical asymmetry ($111$ fine-channel stars, $1.76612\%$; $108$ sub-ms stars, $1.80513\%$), representing the highest-leverage direction for future expansion.
+
+\section{Data Availability and Reproducibility}
+All five machine-readable tables (\texttt{table1}--\texttt{table5}) are published in CSV, FITS binary table, and VizieR fixed-width MRT formats accompanied by \texttt{VizieR\_ReadMe.txt} and SHA-256 verification manifests. All 37 source campaigns are cryptographically sealed (\texttt{METHOD\_LOCK.json} / \texttt{IMPLEMENTATION\_LOCK.json}) and verified by pure-stdlib 12-gate release audits.
+
+\section{Complete 37-Campaign Lineage Summary}
+Table~\ref{tab:lineage} reproduces the full 37-campaign lineage ledger (\texttt{table4\_campaign\_lineage\_37campaigns}).
+
+\onecolumn
+\small
+\begin{longtable}{llrrrrrrrrrr}
+\caption{Complete 37-Campaign Radio-SETI Lineage and Forensic Ledger (N11A--N58)}\label{tab:lineage}\\
+\toprule
+Campaign & Regime & $N_*$ & Cad. & Scans & Blocks & BW (MHz) & Raw px & Trig. & $k$ & Trials & Recall \\
+\midrule
+\endfirsthead
+\toprule
+Campaign & Regime & $N_*$ & Cad. & Scans & Blocks & BW (MHz) & Raw px & Trig. & $k$ & Trials & Recall \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+N11A & FINE CHANNEL & 9 & 9 & 54 & 576 & 26.49 & -- & 0 & 0 & 1,200 & 55.17\% \\
+N13 & FINE CHANNEL & 24 & 24 & 144 & 1,536 & 70.69 & -- & 0 & 0 & 1,400 & 96.42\% \\
+N22 & FINE CHANNEL & 67 & 67 & 402 & 4,288 & 197.87 & -- & 9 & 0 & 2,000 & 96.19\% \\
+N25 & FINE CHANNEL & 30 & 30 & 180 & 3,840 & 175.84 & -- & 0 & 0 & 2,000 & 97.25\% \\
+N26 & FINE CHANNEL & 25 & 25 & 150 & 3,200 & 146.46 & -- & 0 & 0 & 2,000 & 96.88\% \\
+N28 & FINE CHANNEL & 50 & 50 & 300 & 6,400 & 292.92 & -- & 0 & 0 & 2,000 & 97.56\% \\
+N30 & FINE CHANNEL & 50 & 50 & 300 & 6,400 & 293.01 & -- & 0 & 0 & 2,000 & 97.56\% \\
+N31 & FINE CHANNEL & 50 & 50 & 300 & 6,400 & 293.53 & -- & 17 & 0 & 2,000 & 97.63\% \\
+N34 & FINE CHANNEL & 100 & 100 & 600 & 12,800 & 586.45 & -- & 12 & 0 & 2,000 & 96.19\% \\
+N36 & FINE CHANNEL & 26 & 46 & 276 & 5,824 & 266.56 & -- & 0 & 0 & 2,000 & 97.00\% \\
+N39 & FINE CHANNEL & 69 & 69 & 414 & 8,832 & 404.75 & -- & 4 & 0 & 2,000 & 96.94\% \\
+N42 & FINE CHANNEL & 100 & 100 & 600 & 12,800 & 588.80 & -- & 35 & 0 & 2,000 & 94.25\% \\
+N47 & FINE CHANNEL & 100 & 100 & 600 & 12,800 & 585.84 & -- & 4 & 0 & 2,000 & 97.75\% \\
+N50 & FINE CHANNEL & 100 & 100 & 600 & 12,800 & 585.84 & -- & 0 & 0 & 2,000 & 96.81\% \\
+N53 & FINE CHANNEL & 100 & 100 & 600 & 12,800 & 585.84 & -- & 0 & 0 & 2,000 & 96.81\% \\
+N54 & FINE CHANNEL & 100 & 100 & 600 & 12,736 & 582.91 & -- & 0 & 0 & 2,000 & 97.69\% \\
+N23 & SUBMS & 50 & 50 & 300 & -- & 375.00 & 10.07\,B & 1 & 0 & 2,000 & 97.31\% \\
+N27 & SUBMS & 25 & 25 & 150 & -- & 375.00 & 5.03\,B & 4 & 0 & 2,000 & 97.31\% \\
+N29 & SUBMS & 25 & 25 & 150 & -- & 375.00 & 5.03\,B & 0 & 0 & 2,000 & 96.56\% \\
+N32 & SUBMS & 50 & 50 & 300 & -- & 375.00 & 10.07\,B & 8 & 0 & 2,000 & 98.38\% \\
+N33 & SUBMS & 50 & 50 & 300 & -- & 375.00 & 10.07\,B & 3 & 0 & 2,000 & 97.06\% \\
+N35 & SUBMS & 50 & 50 & 300 & -- & 375.00 & 10.07\,B & 3 & 0 & 2,000 & 97.75\% \\
+N37 & SUBMS & 26 & 46 & 276 & -- & 375.00 & 9.26\,B & 1 & 0 & 2,000 & 97.88\% \\
+N45 & SUBMS & 124 & 124 & 744 & -- & 375.00 & 24.96\,B & 5 & 0 & 2,000 & 96.88\% \\
+N48 & SUBMS & 100 & 100 & 600 & -- & 375.00 & 20.13\,B & 9 & 0 & 2,000 & 97.19\% \\
+N51 & SUBMS & 110 & 110 & 660 & -- & 375.00 & 22.15\,B & 10 & 0 & 2,000 & 97.19\% \\
+N55 & SUBMS & 110 & 110 & 660 & -- & 375.00 & 22.15\,B & 1 & 0 & 2,000 & 97.75\% \\
+N56 & SUBMS & 110 & 110 & 660 & -- & 375.00 & 22.15\,B & 11 & 0 & 2,000 & 97.25\% \\
+N57 & SUBMS & 170 & 170 & 1020 & -- & 375.00 & 34.23\,B & 21 & 0 & 2,000 & 96.25\% \\
+N40 & FINE FORENSICS & 3 & 3 & 0 & -- & -- & -- & 0 & 0 & -- & 89.60\% \\
+N41 & FINE FORENSICS & 1 & 1 & 0 & -- & -- & -- & 0 & 0 & -- & 94.80\% \\
+N43 & FINE FORENSICS & 1 & 1 & 0 & -- & -- & -- & 0 & 0 & 1,000 & 98.40\% \\
+N44 & FINE FORENSICS & 1 & 1 & 0 & -- & -- & -- & 0 & 0 & 1,000 & 100.00\% \\
+N46 & SUBMS FORENSICS & 2 & 2 & 0 & -- & -- & -- & 0 & 0 & -- & -- \\
+N49 & SUBMS FORENSICS & 4 & 4 & 24 & -- & -- & -- & 0 & 0 & 1,000 & 88.20\% \\
+N52 & SUBMS FORENSICS & 2 & 2 & 12 & -- & -- & -- & 0 & 0 & 1,000 & 93.00\% \\
+N58 & SUBMS FORENSICS & 2 & 2 & 12 & -- & -- & -- & 0 & 0 & 1,000 & 87.40\% \\
+\end{longtable}
+\twocolumn
+
+\begin{thebibliography}{9}
+\bibitem[Enriquez et al.(2017)]{enriquez2017} Enriquez, J.~E., Siemion, A., Foster, G., et al.\ 2017, ApJ, 849, 104
+\bibitem[Gajjar et al.(2021)]{gajjar2021} Gajjar, V., Perez, K.~I., Siemion, A.~P.~V., et al.\ 2021, AJ, 162, 33
+\bibitem[Ma et al.(2023)]{ma2023} Ma, P.~X., Ng, C., Rizk, L., et al.\ 2023, Nature Astronomy, 7, 492
+\bibitem[Margot et al.(2021)]{margot2021} Margot, J.-L., Pinchuk, P., Georganas, R., et al.\ 2021, AJ, 161, 55
+\bibitem[Price et al.(2020)]{price2020} Price, D.~C., Enriquez, J.~E., Brzycki, B., et al.\ 2020, AJ, 159, 86
+\end{thebibliography}
+
+\end{document}

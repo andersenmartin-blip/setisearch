@@ -1,0 +1,8 @@
+# Scientific Validation — Spor N59
+
+- **Radio-Only Purity:** Verified strictly zero optical, infrared, X-ray, gamma-ray, or neutrino measurements enter any catalog, cohort, or upper limit (`radio_only: true`).
+- **Zero Forced Negatives:** Preserved every historical Stage 2 trigger (`81` fine-channel + `77` sub-ms = `158` total) and every deep-forensic resolution (`N40, N41, N43, N44, N46, N49, N52, N58`), confirming `unresolved_eti_count == 0` and `external_contacts == 0` strictly through objective radio evidence.
+- **Cross-Regime Deduplication:** Canonical identifier matching yields `692` exact overlaps between the `1,000` fine-channel and `1,000` sub-ms stars, plus `1` verified astrometric cross-match within `60"` (`TIC332064670 = HIP43587` at `0.87"`), producing `693` dual-regime stars and `1,307` deduplicated unique stars (`0` duplicate coordinates left unmerged across regimes).
+- **Sensitivity & Benchmark Consistency:** Fine-channel weighted mean recall is `95.236%` (`30,600` trials, `0.00%` Null FPR; `N11A` retains its authentic historical `55.17%` pre-upgrade recall). Sub-ms weighted mean recall is `97.288%` (`26,000` trials, `0.00%` Null FPR).
+- **Bayesian Upper Limits:** Independent pure-stdlib 90-iteration Beta PPF recomputation confirms all `39` cohort entries and all EIRP/`E_iso` rate-curve grid points within tolerance (`<= 5e-4` for `N_eff >= 20`, `<= 1e-3` for `N_eff < 20`). Every single GBT receiver band (`L, S, C, X`) satisfies `f_95 < 1.00%` in both regimes.
+- **Prior Campaign Immutability:** Non-recursive `importlib` execution verifies `check_01..08,10` across `N45..N58` plus `N37_STAGE3_SUMMARY.json` remain untouched and intact.
