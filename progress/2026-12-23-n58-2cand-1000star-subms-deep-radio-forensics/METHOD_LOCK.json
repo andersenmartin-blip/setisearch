@@ -1,0 +1,20 @@
+{
+  "campaign": "SPOR_N58_2CAND_1000STAR_SUBMS_DEEP_RADIO_FORENSICS",
+  "locked_utc": "2026-12-23T12:59:01.656760+00:00",
+  "radio_only": true,
+  "ram_only_streaming": true,
+  "zero_forced_negatives": true,
+  "targets": [
+    "TIC199444169",
+    "TIC441738827"
+  ],
+  "pillars": {
+    "R1": "5 windows (0,60,120,180,240s) x 6 scans (30 windows/star); single-open hot B-tree OrderedDict LRU-8192 block_sz=32768",
+    "R2": "L-band 19-DM bowtie (-600..+600 + +/-DM_cand) + DM=0 impulse ratio + RFI band-loss across P2/P3/P4",
+    "R3": "10 same-session peers + 10 cross-sky >=10 deg frequency-matched GBT_L peers per candidate (40 peers total) + co-incident peak-window P1 periodic comb cross-match",
+    "R4": "Full-scan 299.6s .0002.h5 (2.86 kHz) carrier & burst audit across all 12 scans (local_chunks + 16 evenly spaced broadband chunks per node)",
+    "R5": "Raw 366.2 kHz node-edge + ITU-R Region 2 L/S/C/X/Ku allocation (incl. 1675-2110 MHz) + empirical OFF/DM0 corroboration",
+    "R6": "1,000 real-sky trials (500 ON-only ETI, 250 RFI, 250 null noise, seed=2026122358) on 3 clean N57 OFF templates (GBT_L TIC287256467 C1, GBT_S TIC129979528 C1, GBT_C TIC229747848 B1)"
+  },
+  "manifest_sha256": "8c41ba12f7f81b52fa9a91b9f3fa54b43f73085b3deed5ddb8c522841a0f9b4b"
+}
