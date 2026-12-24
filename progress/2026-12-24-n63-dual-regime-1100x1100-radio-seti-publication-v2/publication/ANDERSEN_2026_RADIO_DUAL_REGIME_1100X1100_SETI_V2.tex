@@ -1,0 +1,101 @@
+\documentclass[twocolumn]{aastex631}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\shorttitle{Dual-Regime 1,100$\times$1,100 Radio-SETI Survey (v2)}
+\shortauthors{Andersen}
+
+\begin{document}
+
+\title{A Symmetric Dual-Regime $1{,}100 \times 1{,}100$ All-Sky Radio Technosignature Survey: 1,401 Unique Stars Across 40 Prospectively Locked Campaigns (1.1--11.1 GHz, $349.5~\mu$s, and $2.79$--$3.81$~Hz)}
+
+\author{Martin Andersen}
+\affiliation{Independent Researcher (setisearch)}
+
+\begin{abstract}
+We present the second-edition (v2) master synthesis of a 100\% radio-only, prospectively blind-locked, RAM-streamed technosignature survey executed across 40 campaigns (N11A--N62) with the Green Bank Telescope (GBT 100~m) and Parkes/Murriyang Telescope (64~m, including the Ultra-Wideband Low receiver). The survey achieves exact $1{,}100 \times 1{,}100$ regime symmetry: 1,100 unique stars in high-resolution fine-channel spectroscopy ($2.79$--$3.81$~Hz, 127,232 clean blocks, 5883.7~MHz) and 1,100 unique stars in wideband sub-millisecond time-domain search ($349.525~\mu$s, 225,485,783,040 raw pixels), totaling 2,240 cadences and 13,440 scans. Exact physical deduplication (stripping \texttt{\_S}/\texttt{\_R} suffixes and matching coordinates within $60''$) yields \textbf{1,401 unique stars} (+74 beyond Price et al. 2020's 1,327 stars), including \textbf{799 dual-regime stars} (57.0\% overlap) and 596 exoplanet host stars. Across 60,600 real-sky injection trials (32,600 fine-channel, weighted mean recall 95.36\%; 28,000 sub-ms, weighted mean recall 97.32\%; 0.00\% null FPR vs. 0.00\% classical baselines), all 162/162 Stage 2 triggers (82 fine-channel + 80 sub-ms) are objectively resolved as terrestrial RFI or instrumental artifacts with \texttt{zero\_forced\_negatives: true} ($k = 0$). We establish Jeffreys 95\% credible upper limits of 0.14146\% (EFF) across 1,401 unique stars, 0.17944\% across 1,100 sub-ms stars, 0.18080\% across 1,100 fine-channel stars, 0.24787\% across 799 dual-regime stars, and 0.93266\% across 211 Southern Hemisphere Parkes fine-channel stars (first single-hemisphere Southern limit below 1.00\%).
+\end{abstract}
+
+\keywords{Technosignatures (2128) --- Search for extraterrestrial intelligence (2127) --- Radio astronomy (1338) --- Exoplanets (498)}
+
+\section{Introduction and v2 Expansion}
+This v2 synthesis integrates three major milestones completed after the $1{,}000 \times 1{,}000$ v1 release (Spor N59): (1) Spor N60, the first Southern Hemisphere Parkes UWL HI 1420.4~MHz and $2\times$HI 2840.8~MHz waterhole survey of 100 untouched stars (Sigproc \texttt{.fil}, 3.8147~Hz); (2) Spor N61, a prospectively locked six-pillar deep radio forensics resolution of \texttt{HIP117542} across 93 sky-separated PKSUWL peers (93/93 at 1420.000000~MHz $\ge 10\sigma$, 1,000 F6 calibration trials with 0.00\% false exclusion), closing the Southern Parkes fine-channel sample below 1.00\%; and (3) Spor N62, a hybrid dual-regime sub-ms extension of 100 GBT C/X/S stars (49 C, 36 X, 15 S; 2,000 trials at 97.69\% recall, 3/3 triggers refuted via \texttt{.0002.h5} OFF-scan carriers), restoring exact $1{,}100 \times 1{,}100$ symmetry.
+
+\section{Exact Physical Deduplication and Reconciliation}
+While N59--N62 tracked an unstripped union tally of 1,403 (797 dual-regime), exact canonical deduplication in N63 strips \texttt{\_S}/\texttt{\_R} suffixes on non-HIP designations in addition to $60''$ astrometric matching. This identifies two previously unmerged spelling aliases: \texttt{ALPHACEN\_S} == \texttt{ALPHACEN} and \texttt{PROXCEN\_S} == \texttt{PROXCEN}, alongside the known $0.87''$ match \texttt{HIP43587} == \texttt{TIC332064670}. Consequently, the exact physical totals are 1,401 unique stars and 799 dual-regime stars (301 fine-only, 301 sub-ms-only; 1171 North, 230 South). Sealed prior campaigns N59--N62 remain completely unmodified.
+
+\section{Methods and Objective Zero-Forced-Negatives Vetting}
+All 40 campaigns operated strictly on raw radio time-frequency products streamed directly into RAM via HTTP Range requests (zero \texttt{.h5}/\texttt{.fil} files written to disk). Every campaign used pre-registered SHA-256 locks (\texttt{METHOD\_LOCK.json}, \texttt{IMPLEMENTATION\_LOCK.json}) before production execution. Fine-channel campaigns deployed the 4-channel Blind-Spot v3 kernel (G1 Gajjar plasma broadening, G2 parabolic orbital dechirp, G3 fine spectral comb v2, G4 OOK/packet bursts); sub-ms campaigns deployed the 4-channel wideband kernel (P1 harmonic-summed FFT, P2 Eatough zero-DM cleaned dispersed/anti-dispersed dedispersion, P3 localized digital packets, P4 aperiodic coded PPM trains).
+
+\section{Bayesian Prevalence Constraints}
+Table~\ref{tab:constraints} lists exact Jeffreys ($\mathrm{Beta}(k+0.5, N_{\mathrm{eff}}-k+0.5)$) and Uniform ($\mathrm{Beta}(k+1, N_{\mathrm{eff}}-k+1)$) 95\% credible upper limits across headline cohorts.
+
+\begin{deluxetable*}{lrrrrr}
+\tablecaption{Jeffreys and Uniform 95\% Credible Upper Limits (N63 v2, $k=0$)\label{tab:constraints}}
+\tablehead{\colhead{Cohort} & \colhead{$N_{\mathrm{raw}}$} & \colhead{$N_{\mathrm{eff}}$} & \colhead{$k$} & \colhead{Jeffreys $f_{95}$} & \colhead{Uniform $f_{95}$}}
+\startdata
+All-Sky Union Unique (EFF) & 1,401 & 1356.625 & 0 & 0.14146\% & 0.22042\% \\
+All-Sky Union Unique (RAW) & 1,401 & 1401.000 & 0 & 0.13698\% & 0.21345\% \\
+Sub-ms All-Sky 1,100 (EFF) & 1,100 & 1069.198 & 0 & 0.17944\% & 0.27953\% \\
+Fine-Channel All-Sky 1,100 (EFF) & 1,100 & 1061.120 & 0 & 0.18080\% & 0.28165\% \\
+Clean Sub-ms $\le 80\%$ RFI (EFF) & 1,001 & 973.478 & 0 & 0.19706\% & 0.30695\% \\
+North GBT Sub-ms (EFF) & 992 & 964.009 & 0 & 0.19899\% & 0.30995\% \\
+North GBT Fine-Channel (EFF) & 889 & 856.394 & 0 & 0.22396\% & 0.34879\% \\
+Dual-Regime Intersection (EFF) & 799 & 773.693 & 0 & 0.24787\% & 0.38595\% \\
+Union Exoplanet Hosts (EFF) & 596 & 577.967 & 0 & 0.33163\% & 0.51609\% \\
+Sub-ms C+X 4--11 GHz (EFF) & 539 & 524.806 & 0 & 0.36515\% & 0.56812\% \\
+Parkes South Fine-Channel (EFF) & 211 & 204.728 & 0 & 0.93266\% & 1.44561\% \\
+Parkes South Sub-ms (EFF) & 108 & 105.190 & 0 & 1.80513\% & 2.78168\% \\
+\enddata
+\end{deluxetable*}
+
+\section{Sensitivity Curves and Figures}
+Across 1,100 fine-channel stars, minimum detectable narrowband EIRP spans 2.807~GW to a median of 529.9~GW (90th percentile 10085.7~GW). Across 1,100 sub-ms stars, minimum detectable isotropic pulse energy $E_{\mathrm{iso}}$ spans 8.702~TJ to a median of 2279.4~TJ (90th percentile 108922.5~TJ).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig01_n63_allsky_1401star_dual_regime_map.png}
+\caption{All-sky Aitoff distribution of the 1,401 unique radio-searched stars (799 dual-regime, 301 fine-channel only, 301 sub-ms only).}
+\label{fig:1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig02_n63_symmetric_1100x1100_milestones.png}
+\caption{Jeffreys 95\% credible upper limits (f\_95, EFF) across headline symmetric 1,100 x 1,100 cohorts (k = 0).}
+\label{fig:2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig03_n63_eirp_and_eiso_rate_curves.png}
+\caption{Transmitter prevalence upper limits as a function of narrowband EIRP (fine-channel, 1,100 stars) and isotropic pulse energy E\_iso (sub-ms, 1,100 stars).}
+\label{fig:3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig04_n63_40campaign_trigger_lineage.png}
+\caption{Complete audit of all 162 Stage 2 triggers across 40 campaigns (82 fine-channel + 80 sub-ms), all objectively resolved to k = 0.}
+\label{fig:4}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig05_n63_60600trial_benchmark_summary.png}
+\caption{Weighted recovery rates across 60,600 survey injection trials and 1,000 N61 F6 forensic calibration trials versus classical baselines (0.00\% Null FPR).}
+\label{fig:5}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig06_n63_price2020_comparison_and_overlap.png}
+\caption{Comparison of unique star sample size against Enriquez et al. (2017), Price et al. (2020), and reconciled N59 v1, plus regime overlap partition.}
+\label{fig:6}
+\end{figure}
+
+\section{Data Availability}
+Five machine-readable table trios (\texttt{table1--table5} in CSV, FITS, and CDS/AAS MRT formats, 15 files total) plus \texttt{VizieR\_ReadMe.txt} accompany this manuscript. All 40 campaign SHA-256 locks and deterministic reproduction scripts are archived in the companion repository.
+
+\end{document}
