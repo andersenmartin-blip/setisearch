@@ -1,0 +1,8 @@
+# Execution Log — Spor N65
+
+- **Campaign:** `SPOR_N65_1200X1200_SYM_999DUAL_SUB0P20PCT_10PC_SUBMS_RADIO`
+- **Stage 0 Manifest (`stage0_n65_build_manifest.py`):** Completed in `1233.81 s` (`acquired_utc: 2026-12-25T15:38:26.159371+00:00`), `100/100` live-verified dual-regime stars (`GBT_L=37`, `GBT_S=63`), `600` unique `.0001.h5`/`.gpuspec.8.0001.h5` URLs (`538.169 GiB` raw), `11/11` Northern `<=10 pc` stars (`GJ820B` own cadence verified), `min_sep_prior=707.22"`, `min_sep_internal=2214.20"`, `errors=0`.
+- **Dry-run & Prospective Blind Locks:** Passed dry-run (`GJ473AB GBT_S` + `GJ820B GBT_L`, 100-trial recall `97.50%`, Null FPR `0.00%`, `dry_*` and `checkpoints/` removed). `METHOD_LOCK.json` and `IMPLEMENTATION_LOCK.json` sealed at `2026-12-25T15:45:06.349752+00:00` (`4/4` SHA-256 locked files).
+- **Production & 2,000-Trial Benchmark (`n65_subms_info_pulse_analyzer.py --workers 6`):** Exited `0` in `4678.97 s` (`completed_utc: 2026-12-25T17:03:19.744370+00:00`). Streamed `15.163 GiB` in RAM (`0` HDF5 on disk), `245,618,442,240` cumulative raw px, `15` Stage 2 triggers (`14` stars), recall `96.875%`, Null FPR `0.00%`, Classical `18 s = 0.00%`, NPZ `3.074 MB`.
+- **Stage 3 Forensics (`stage3_n65_forensic_vetting.py`):** Exited `0` (`completed_utc: 2026-12-25T18:03:34.428099+00:00`). Streamed `8,254,566,301 B` (`7.688 GiB`) in RAM. `15/15` triggers objectively proven RFI (`10 S2`, `2 S5_R1`, `2 S6_R4`, `1 S3`) → `unresolved_eti_stars_n65 = 0`, `external_contacts = 0`.
+- **Figures (`plot_n65_figures.py`):** Generated `6/6` 300-DPI PNGs, individually inspected & polished (`VISUAL_REVIEW_N65.json`, `all_passed: true`).

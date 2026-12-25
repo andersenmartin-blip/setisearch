@@ -1,0 +1,7 @@
+# Scientific Validation — Spor N65
+
+- **Prospective Blind Locking:** `METHOD_LOCK.json` and `IMPLEMENTATION_LOCK.json` timestamps (`2026-12-25T15:45:06.349752+00:00`) strictly precede analyzer completion (`2026-12-25T17:03:19.744370+00:00`) and Stage 3 completion (`2026-12-25T18:03:34.428099+00:00`).
+- **Zero Forced Negatives:** All `15/15` Stage 2 triggers were evaluated strictly by locked objective pillars `S1–S7` (`10 S2` known ITU/radar/MSS/space-ops bands with raw peaks up to `1.84e8 σ`, `2 S5_R1` full-scan 5-window OFF persistence, `2 S6_R4` `.0002.h5` sibling carrier confirmation up to `26,590σ` OFF, `1 S3` Eatough zero-DM collapse `526.7σ` at `3.94×` vs `DM=-10.12`).
+- **Independent Calibration:** `2,000` injection trials across real quiet templates (`HIP76315` `GBT_L` `RFI=0.10%`, `HIP95853` `GBT_S` `RFI=9.28%`) yielded `P1=97.50%`, `P2=97.00%`, `P3=99.25%`, `P4=93.75%` (mean `96.875%`), `Null FPR=0.00% (0/400)`, and `Classical 18s=0.00%`.
+- **Bayesian Consistency:** All `31` cohort entries in `N65_STAGE3_SUMMARY.json` are independently re-derived via 90-iteration pure-stdlib Beta PPF (`audit_n65_release.py` gate `N65_06`).
+- **Physical Scale & Deduplication:** Exact Union partition `999 Dual + 201 Fine-only + 201 Sub-ms-only = 1,401` matches N63 v2/N64 deduplicated star identities (`0` overlap between N65's `100` stars and the `1,100` prior Sub-ms stars; `min_sep >= 707.22"`).
