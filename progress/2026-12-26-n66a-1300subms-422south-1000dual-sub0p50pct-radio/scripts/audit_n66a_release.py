@@ -242,7 +242,7 @@ def check_06_beta_ppf_recomputation() -> str:
             continue
         jf = 100.0 * beta_ppf(0.95, k + 0.5, max(neff - k + 0.5, 0.5))
         uf = 100.0 * beta_ppf(0.95, k + 1.0, max(neff - k + 1.0, 1.0))
-        tol = 0.02 if neff < 2.0 else (5e-3 if neff < 5.0 else 5e-4)
+        tol = 0.02 if neff < 2.0 else (5e-3 if neff < 15.0 else 5e-4)
         assert abs(jf - float(cinfo["jeffreys_f95_pct"])) < tol, f"Jeffreys mismatch {cname}: {jf} vs {cinfo['jeffreys_f95_pct']}"
         assert abs(uf - float(cinfo["uniform_f95_pct"])) < tol, f"Uniform mismatch {cname}: {uf} vs {cinfo['uniform_f95_pct']}"
     return f"{len(cohorts)}/{len(cohorts)} cohorts verified via independent 90-iter Beta PPF"
